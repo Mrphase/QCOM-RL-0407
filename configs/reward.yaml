@@ -1,0 +1,25 @@
+# Reward function configuration for GPU DCVS RL tuning.
+# Multi-objective: FPS stability > GPU frequency reduction > Power savings.
+
+# Target FPS for the game. Below this is penalized.
+target_fps: 59.0
+
+# FPS component
+fps:
+  # Harsh penalty zone: fps < severe_threshold
+  severe_threshold: 57.0
+  severe_penalty_per_unit: -10.0
+  # Mild penalty zone: severe_threshold <= fps < target_fps
+  mild_penalty_per_unit: -2.0
+  # Reward when fps >= target_fps
+  target_reward: 20.0
+
+# GPU frequency component (lower is better)
+gpu_freq:
+  max_freq_mhz: 900.0
+  scale_divisor: 80.0   # reward += (max - freq) / divisor
+
+# Power component (lower is better)
+power:
+  baseline_mw: 6000.0
+  scale_divisor: 400.0  # reward += (baseline - power) / divisor

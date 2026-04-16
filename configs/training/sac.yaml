@@ -1,0 +1,27 @@
+# DiscreteSAC training configuration (for online training)
+algorithm: DiscreteSAC
+device: "cuda:0"
+
+n_steps: 100000
+batch_size: 256
+
+# SAC-specific
+initial_temperature: 1.0
+
+# Network architecture
+encoder:
+  hidden_units: [256, 256]
+  activation: relu
+
+# Optimizer
+learning_rate: 0.0003
+gamma: 0.99
+
+# Replay buffer (online training)
+buffer_size: 1000000
+
+# Evaluation
+eval_interval: 5000
+
+# Output
+save_dir: "models/sac"

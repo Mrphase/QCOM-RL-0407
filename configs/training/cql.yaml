@@ -1,0 +1,24 @@
+# DiscreteCQL training configuration
+algorithm: DiscreteCQL
+device: "cuda:0"
+
+n_steps: 100000
+batch_size: 256
+
+# CQL-specific hyperparameters
+alpha: 4.0                # CQL conservatism weight
+
+# Network architecture
+encoder:
+  hidden_units: [256, 256]
+  activation: relu
+
+# Optimizer
+learning_rate: 0.0003
+gamma: 0.99
+
+# Evaluation
+eval_interval: 5000
+
+# Output
+save_dir: "models/cql"

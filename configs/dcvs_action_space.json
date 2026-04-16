@@ -1,0 +1,1387 @@
+{
+  "description": "DCVS LHS sampling config for offline RL dataset collection",
+  "param_grid": {
+    "first_step_down": [
+      3,
+      5,
+      10,
+      15,
+      20,
+      25
+    ],
+    "penalty_down": [
+      85,
+      90,
+      95,
+      98
+    ],
+    "penalty_up": [
+      85,
+      90,
+      95,
+      98
+    ],
+    "strict_frame": [
+      0,
+      1
+    ]
+  },
+  "num_actions": 192,
+  "action_map": [
+    {
+      "first_step_down": 3,
+      "penalty_down": 85,
+      "penalty_up": 85,
+      "strict_frame": 0,
+      "action_id": 0
+    },
+    {
+      "first_step_down": 3,
+      "penalty_down": 85,
+      "penalty_up": 85,
+      "strict_frame": 1,
+      "action_id": 1
+    },
+    {
+      "first_step_down": 3,
+      "penalty_down": 85,
+      "penalty_up": 90,
+      "strict_frame": 0,
+      "action_id": 2
+    },
+    {
+      "first_step_down": 3,
+      "penalty_down": 85,
+      "penalty_up": 90,
+      "strict_frame": 1,
+      "action_id": 3
+    },
+    {
+      "first_step_down": 3,
+      "penalty_down": 85,
+      "penalty_up": 95,
+      "strict_frame": 0,
+      "action_id": 4
+    },
+    {
+      "first_step_down": 3,
+      "penalty_down": 85,
+      "penalty_up": 95,
+      "strict_frame": 1,
+      "action_id": 5
+    },
+    {
+      "first_step_down": 3,
+      "penalty_down": 85,
+      "penalty_up": 98,
+      "strict_frame": 0,
+      "action_id": 6
+    },
+    {
+      "first_step_down": 3,
+      "penalty_down": 85,
+      "penalty_up": 98,
+      "strict_frame": 1,
+      "action_id": 7
+    },
+    {
+      "first_step_down": 3,
+      "penalty_down": 90,
+      "penalty_up": 85,
+      "strict_frame": 0,
+      "action_id": 8
+    },
+    {
+      "first_step_down": 3,
+      "penalty_down": 90,
+      "penalty_up": 85,
+      "strict_frame": 1,
+      "action_id": 9
+    },
+    {
+      "first_step_down": 3,
+      "penalty_down": 90,
+      "penalty_up": 90,
+      "strict_frame": 0,
+      "action_id": 10
+    },
+    {
+      "first_step_down": 3,
+      "penalty_down": 90,
+      "penalty_up": 90,
+      "strict_frame": 1,
+      "action_id": 11
+    },
+    {
+      "first_step_down": 3,
+      "penalty_down": 90,
+      "penalty_up": 95,
+      "strict_frame": 0,
+      "action_id": 12
+    },
+    {
+      "first_step_down": 3,
+      "penalty_down": 90,
+      "penalty_up": 95,
+      "strict_frame": 1,
+      "action_id": 13
+    },
+    {
+      "first_step_down": 3,
+      "penalty_down": 90,
+      "penalty_up": 98,
+      "strict_frame": 0,
+      "action_id": 14
+    },
+    {
+      "first_step_down": 3,
+      "penalty_down": 90,
+      "penalty_up": 98,
+      "strict_frame": 1,
+      "action_id": 15
+    },
+    {
+      "first_step_down": 3,
+      "penalty_down": 95,
+      "penalty_up": 85,
+      "strict_frame": 0,
+      "action_id": 16
+    },
+    {
+      "first_step_down": 3,
+      "penalty_down": 95,
+      "penalty_up": 85,
+      "strict_frame": 1,
+      "action_id": 17
+    },
+    {
+      "first_step_down": 3,
+      "penalty_down": 95,
+      "penalty_up": 90,
+      "strict_frame": 0,
+      "action_id": 18
+    },
+    {
+      "first_step_down": 3,
+      "penalty_down": 95,
+      "penalty_up": 90,
+      "strict_frame": 1,
+      "action_id": 19
+    },
+    {
+      "first_step_down": 3,
+      "penalty_down": 95,
+      "penalty_up": 95,
+      "strict_frame": 0,
+      "action_id": 20
+    },
+    {
+      "first_step_down": 3,
+      "penalty_down": 95,
+      "penalty_up": 95,
+      "strict_frame": 1,
+      "action_id": 21
+    },
+    {
+      "first_step_down": 3,
+      "penalty_down": 95,
+      "penalty_up": 98,
+      "strict_frame": 0,
+      "action_id": 22
+    },
+    {
+      "first_step_down": 3,
+      "penalty_down": 95,
+      "penalty_up": 98,
+      "strict_frame": 1,
+      "action_id": 23
+    },
+    {
+      "first_step_down": 3,
+      "penalty_down": 98,
+      "penalty_up": 85,
+      "strict_frame": 0,
+      "action_id": 24
+    },
+    {
+      "first_step_down": 3,
+      "penalty_down": 98,
+      "penalty_up": 85,
+      "strict_frame": 1,
+      "action_id": 25
+    },
+    {
+      "first_step_down": 3,
+      "penalty_down": 98,
+      "penalty_up": 90,
+      "strict_frame": 0,
+      "action_id": 26
+    },
+    {
+      "first_step_down": 3,
+      "penalty_down": 98,
+      "penalty_up": 90,
+      "strict_frame": 1,
+      "action_id": 27
+    },
+    {
+      "first_step_down": 3,
+      "penalty_down": 98,
+      "penalty_up": 95,
+      "strict_frame": 0,
+      "action_id": 28
+    },
+    {
+      "first_step_down": 3,
+      "penalty_down": 98,
+      "penalty_up": 95,
+      "strict_frame": 1,
+      "action_id": 29
+    },
+    {
+      "first_step_down": 3,
+      "penalty_down": 98,
+      "penalty_up": 98,
+      "strict_frame": 0,
+      "action_id": 30
+    },
+    {
+      "first_step_down": 3,
+      "penalty_down": 98,
+      "penalty_up": 98,
+      "strict_frame": 1,
+      "action_id": 31
+    },
+    {
+      "first_step_down": 5,
+      "penalty_down": 85,
+      "penalty_up": 85,
+      "strict_frame": 0,
+      "action_id": 32
+    },
+    {
+      "first_step_down": 5,
+      "penalty_down": 85,
+      "penalty_up": 85,
+      "strict_frame": 1,
+      "action_id": 33
+    },
+    {
+      "first_step_down": 5,
+      "penalty_down": 85,
+      "penalty_up": 90,
+      "strict_frame": 0,
+      "action_id": 34
+    },
+    {
+      "first_step_down": 5,
+      "penalty_down": 85,
+      "penalty_up": 90,
+      "strict_frame": 1,
+      "action_id": 35
+    },
+    {
+      "first_step_down": 5,
+      "penalty_down": 85,
+      "penalty_up": 95,
+      "strict_frame": 0,
+      "action_id": 36
+    },
+    {
+      "first_step_down": 5,
+      "penalty_down": 85,
+      "penalty_up": 95,
+      "strict_frame": 1,
+      "action_id": 37
+    },
+    {
+      "first_step_down": 5,
+      "penalty_down": 85,
+      "penalty_up": 98,
+      "strict_frame": 0,
+      "action_id": 38
+    },
+    {
+      "first_step_down": 5,
+      "penalty_down": 85,
+      "penalty_up": 98,
+      "strict_frame": 1,
+      "action_id": 39
+    },
+    {
+      "first_step_down": 5,
+      "penalty_down": 90,
+      "penalty_up": 85,
+      "strict_frame": 0,
+      "action_id": 40
+    },
+    {
+      "first_step_down": 5,
+      "penalty_down": 90,
+      "penalty_up": 85,
+      "strict_frame": 1,
+      "action_id": 41
+    },
+    {
+      "first_step_down": 5,
+      "penalty_down": 90,
+      "penalty_up": 90,
+      "strict_frame": 0,
+      "action_id": 42
+    },
+    {
+      "first_step_down": 5,
+      "penalty_down": 90,
+      "penalty_up": 90,
+      "strict_frame": 1,
+      "action_id": 43
+    },
+    {
+      "first_step_down": 5,
+      "penalty_down": 90,
+      "penalty_up": 95,
+      "strict_frame": 0,
+      "action_id": 44
+    },
+    {
+      "first_step_down": 5,
+      "penalty_down": 90,
+      "penalty_up": 95,
+      "strict_frame": 1,
+      "action_id": 45
+    },
+    {
+      "first_step_down": 5,
+      "penalty_down": 90,
+      "penalty_up": 98,
+      "strict_frame": 0,
+      "action_id": 46
+    },
+    {
+      "first_step_down": 5,
+      "penalty_down": 90,
+      "penalty_up": 98,
+      "strict_frame": 1,
+      "action_id": 47
+    },
+    {
+      "first_step_down": 5,
+      "penalty_down": 95,
+      "penalty_up": 85,
+      "strict_frame": 0,
+      "action_id": 48
+    },
+    {
+      "first_step_down": 5,
+      "penalty_down": 95,
+      "penalty_up": 85,
+      "strict_frame": 1,
+      "action_id": 49
+    },
+    {
+      "first_step_down": 5,
+      "penalty_down": 95,
+      "penalty_up": 90,
+      "strict_frame": 0,
+      "action_id": 50
+    },
+    {
+      "first_step_down": 5,
+      "penalty_down": 95,
+      "penalty_up": 90,
+      "strict_frame": 1,
+      "action_id": 51
+    },
+    {
+      "first_step_down": 5,
+      "penalty_down": 95,
+      "penalty_up": 95,
+      "strict_frame": 0,
+      "action_id": 52
+    },
+    {
+      "first_step_down": 5,
+      "penalty_down": 95,
+      "penalty_up": 95,
+      "strict_frame": 1,
+      "action_id": 53
+    },
+    {
+      "first_step_down": 5,
+      "penalty_down": 95,
+      "penalty_up": 98,
+      "strict_frame": 0,
+      "action_id": 54
+    },
+    {
+      "first_step_down": 5,
+      "penalty_down": 95,
+      "penalty_up": 98,
+      "strict_frame": 1,
+      "action_id": 55
+    },
+    {
+      "first_step_down": 5,
+      "penalty_down": 98,
+      "penalty_up": 85,
+      "strict_frame": 0,
+      "action_id": 56
+    },
+    {
+      "first_step_down": 5,
+      "penalty_down": 98,
+      "penalty_up": 85,
+      "strict_frame": 1,
+      "action_id": 57
+    },
+    {
+      "first_step_down": 5,
+      "penalty_down": 98,
+      "penalty_up": 90,
+      "strict_frame": 0,
+      "action_id": 58
+    },
+    {
+      "first_step_down": 5,
+      "penalty_down": 98,
+      "penalty_up": 90,
+      "strict_frame": 1,
+      "action_id": 59
+    },
+    {
+      "first_step_down": 5,
+      "penalty_down": 98,
+      "penalty_up": 95,
+      "strict_frame": 0,
+      "action_id": 60
+    },
+    {
+      "first_step_down": 5,
+      "penalty_down": 98,
+      "penalty_up": 95,
+      "strict_frame": 1,
+      "action_id": 61
+    },
+    {
+      "first_step_down": 5,
+      "penalty_down": 98,
+      "penalty_up": 98,
+      "strict_frame": 0,
+      "action_id": 62
+    },
+    {
+      "first_step_down": 5,
+      "penalty_down": 98,
+      "penalty_up": 98,
+      "strict_frame": 1,
+      "action_id": 63
+    },
+    {
+      "first_step_down": 10,
+      "penalty_down": 85,
+      "penalty_up": 85,
+      "strict_frame": 0,
+      "action_id": 64
+    },
+    {
+      "first_step_down": 10,
+      "penalty_down": 85,
+      "penalty_up": 85,
+      "strict_frame": 1,
+      "action_id": 65
+    },
+    {
+      "first_step_down": 10,
+      "penalty_down": 85,
+      "penalty_up": 90,
+      "strict_frame": 0,
+      "action_id": 66
+    },
+    {
+      "first_step_down": 10,
+      "penalty_down": 85,
+      "penalty_up": 90,
+      "strict_frame": 1,
+      "action_id": 67
+    },
+    {
+      "first_step_down": 10,
+      "penalty_down": 85,
+      "penalty_up": 95,
+      "strict_frame": 0,
+      "action_id": 68
+    },
+    {
+      "first_step_down": 10,
+      "penalty_down": 85,
+      "penalty_up": 95,
+      "strict_frame": 1,
+      "action_id": 69
+    },
+    {
+      "first_step_down": 10,
+      "penalty_down": 85,
+      "penalty_up": 98,
+      "strict_frame": 0,
+      "action_id": 70
+    },
+    {
+      "first_step_down": 10,
+      "penalty_down": 85,
+      "penalty_up": 98,
+      "strict_frame": 1,
+      "action_id": 71
+    },
+    {
+      "first_step_down": 10,
+      "penalty_down": 90,
+      "penalty_up": 85,
+      "strict_frame": 0,
+      "action_id": 72
+    },
+    {
+      "first_step_down": 10,
+      "penalty_down": 90,
+      "penalty_up": 85,
+      "strict_frame": 1,
+      "action_id": 73
+    },
+    {
+      "first_step_down": 10,
+      "penalty_down": 90,
+      "penalty_up": 90,
+      "strict_frame": 0,
+      "action_id": 74
+    },
+    {
+      "first_step_down": 10,
+      "penalty_down": 90,
+      "penalty_up": 90,
+      "strict_frame": 1,
+      "action_id": 75
+    },
+    {
+      "first_step_down": 10,
+      "penalty_down": 90,
+      "penalty_up": 95,
+      "strict_frame": 0,
+      "action_id": 76
+    },
+    {
+      "first_step_down": 10,
+      "penalty_down": 90,
+      "penalty_up": 95,
+      "strict_frame": 1,
+      "action_id": 77
+    },
+    {
+      "first_step_down": 10,
+      "penalty_down": 90,
+      "penalty_up": 98,
+      "strict_frame": 0,
+      "action_id": 78
+    },
+    {
+      "first_step_down": 10,
+      "penalty_down": 90,
+      "penalty_up": 98,
+      "strict_frame": 1,
+      "action_id": 79
+    },
+    {
+      "first_step_down": 10,
+      "penalty_down": 95,
+      "penalty_up": 85,
+      "strict_frame": 0,
+      "action_id": 80
+    },
+    {
+      "first_step_down": 10,
+      "penalty_down": 95,
+      "penalty_up": 85,
+      "strict_frame": 1,
+      "action_id": 81
+    },
+    {
+      "first_step_down": 10,
+      "penalty_down": 95,
+      "penalty_up": 90,
+      "strict_frame": 0,
+      "action_id": 82
+    },
+    {
+      "first_step_down": 10,
+      "penalty_down": 95,
+      "penalty_up": 90,
+      "strict_frame": 1,
+      "action_id": 83
+    },
+    {
+      "first_step_down": 10,
+      "penalty_down": 95,
+      "penalty_up": 95,
+      "strict_frame": 0,
+      "action_id": 84
+    },
+    {
+      "first_step_down": 10,
+      "penalty_down": 95,
+      "penalty_up": 95,
+      "strict_frame": 1,
+      "action_id": 85
+    },
+    {
+      "first_step_down": 10,
+      "penalty_down": 95,
+      "penalty_up": 98,
+      "strict_frame": 0,
+      "action_id": 86
+    },
+    {
+      "first_step_down": 10,
+      "penalty_down": 95,
+      "penalty_up": 98,
+      "strict_frame": 1,
+      "action_id": 87
+    },
+    {
+      "first_step_down": 10,
+      "penalty_down": 98,
+      "penalty_up": 85,
+      "strict_frame": 0,
+      "action_id": 88
+    },
+    {
+      "first_step_down": 10,
+      "penalty_down": 98,
+      "penalty_up": 85,
+      "strict_frame": 1,
+      "action_id": 89
+    },
+    {
+      "first_step_down": 10,
+      "penalty_down": 98,
+      "penalty_up": 90,
+      "strict_frame": 0,
+      "action_id": 90
+    },
+    {
+      "first_step_down": 10,
+      "penalty_down": 98,
+      "penalty_up": 90,
+      "strict_frame": 1,
+      "action_id": 91
+    },
+    {
+      "first_step_down": 10,
+      "penalty_down": 98,
+      "penalty_up": 95,
+      "strict_frame": 0,
+      "action_id": 92
+    },
+    {
+      "first_step_down": 10,
+      "penalty_down": 98,
+      "penalty_up": 95,
+      "strict_frame": 1,
+      "action_id": 93
+    },
+    {
+      "first_step_down": 10,
+      "penalty_down": 98,
+      "penalty_up": 98,
+      "strict_frame": 0,
+      "action_id": 94
+    },
+    {
+      "first_step_down": 10,
+      "penalty_down": 98,
+      "penalty_up": 98,
+      "strict_frame": 1,
+      "action_id": 95
+    },
+    {
+      "first_step_down": 15,
+      "penalty_down": 85,
+      "penalty_up": 85,
+      "strict_frame": 0,
+      "action_id": 96
+    },
+    {
+      "first_step_down": 15,
+      "penalty_down": 85,
+      "penalty_up": 85,
+      "strict_frame": 1,
+      "action_id": 97
+    },
+    {
+      "first_step_down": 15,
+      "penalty_down": 85,
+      "penalty_up": 90,
+      "strict_frame": 0,
+      "action_id": 98
+    },
+    {
+      "first_step_down": 15,
+      "penalty_down": 85,
+      "penalty_up": 90,
+      "strict_frame": 1,
+      "action_id": 99
+    },
+    {
+      "first_step_down": 15,
+      "penalty_down": 85,
+      "penalty_up": 95,
+      "strict_frame": 0,
+      "action_id": 100
+    },
+    {
+      "first_step_down": 15,
+      "penalty_down": 85,
+      "penalty_up": 95,
+      "strict_frame": 1,
+      "action_id": 101
+    },
+    {
+      "first_step_down": 15,
+      "penalty_down": 85,
+      "penalty_up": 98,
+      "strict_frame": 0,
+      "action_id": 102
+    },
+    {
+      "first_step_down": 15,
+      "penalty_down": 85,
+      "penalty_up": 98,
+      "strict_frame": 1,
+      "action_id": 103
+    },
+    {
+      "first_step_down": 15,
+      "penalty_down": 90,
+      "penalty_up": 85,
+      "strict_frame": 0,
+      "action_id": 104
+    },
+    {
+      "first_step_down": 15,
+      "penalty_down": 90,
+      "penalty_up": 85,
+      "strict_frame": 1,
+      "action_id": 105
+    },
+    {
+      "first_step_down": 15,
+      "penalty_down": 90,
+      "penalty_up": 90,
+      "strict_frame": 0,
+      "action_id": 106
+    },
+    {
+      "first_step_down": 15,
+      "penalty_down": 90,
+      "penalty_up": 90,
+      "strict_frame": 1,
+      "action_id": 107
+    },
+    {
+      "first_step_down": 15,
+      "penalty_down": 90,
+      "penalty_up": 95,
+      "strict_frame": 0,
+      "action_id": 108
+    },
+    {
+      "first_step_down": 15,
+      "penalty_down": 90,
+      "penalty_up": 95,
+      "strict_frame": 1,
+      "action_id": 109
+    },
+    {
+      "first_step_down": 15,
+      "penalty_down": 90,
+      "penalty_up": 98,
+      "strict_frame": 0,
+      "action_id": 110
+    },
+    {
+      "first_step_down": 15,
+      "penalty_down": 90,
+      "penalty_up": 98,
+      "strict_frame": 1,
+      "action_id": 111
+    },
+    {
+      "first_step_down": 15,
+      "penalty_down": 95,
+      "penalty_up": 85,
+      "strict_frame": 0,
+      "action_id": 112
+    },
+    {
+      "first_step_down": 15,
+      "penalty_down": 95,
+      "penalty_up": 85,
+      "strict_frame": 1,
+      "action_id": 113
+    },
+    {
+      "first_step_down": 15,
+      "penalty_down": 95,
+      "penalty_up": 90,
+      "strict_frame": 0,
+      "action_id": 114
+    },
+    {
+      "first_step_down": 15,
+      "penalty_down": 95,
+      "penalty_up": 90,
+      "strict_frame": 1,
+      "action_id": 115
+    },
+    {
+      "first_step_down": 15,
+      "penalty_down": 95,
+      "penalty_up": 95,
+      "strict_frame": 0,
+      "action_id": 116
+    },
+    {
+      "first_step_down": 15,
+      "penalty_down": 95,
+      "penalty_up": 95,
+      "strict_frame": 1,
+      "action_id": 117
+    },
+    {
+      "first_step_down": 15,
+      "penalty_down": 95,
+      "penalty_up": 98,
+      "strict_frame": 0,
+      "action_id": 118
+    },
+    {
+      "first_step_down": 15,
+      "penalty_down": 95,
+      "penalty_up": 98,
+      "strict_frame": 1,
+      "action_id": 119
+    },
+    {
+      "first_step_down": 15,
+      "penalty_down": 98,
+      "penalty_up": 85,
+      "strict_frame": 0,
+      "action_id": 120
+    },
+    {
+      "first_step_down": 15,
+      "penalty_down": 98,
+      "penalty_up": 85,
+      "strict_frame": 1,
+      "action_id": 121
+    },
+    {
+      "first_step_down": 15,
+      "penalty_down": 98,
+      "penalty_up": 90,
+      "strict_frame": 0,
+      "action_id": 122
+    },
+    {
+      "first_step_down": 15,
+      "penalty_down": 98,
+      "penalty_up": 90,
+      "strict_frame": 1,
+      "action_id": 123
+    },
+    {
+      "first_step_down": 15,
+      "penalty_down": 98,
+      "penalty_up": 95,
+      "strict_frame": 0,
+      "action_id": 124
+    },
+    {
+      "first_step_down": 15,
+      "penalty_down": 98,
+      "penalty_up": 95,
+      "strict_frame": 1,
+      "action_id": 125
+    },
+    {
+      "first_step_down": 15,
+      "penalty_down": 98,
+      "penalty_up": 98,
+      "strict_frame": 0,
+      "action_id": 126
+    },
+    {
+      "first_step_down": 15,
+      "penalty_down": 98,
+      "penalty_up": 98,
+      "strict_frame": 1,
+      "action_id": 127
+    },
+    {
+      "first_step_down": 20,
+      "penalty_down": 85,
+      "penalty_up": 85,
+      "strict_frame": 0,
+      "action_id": 128
+    },
+    {
+      "first_step_down": 20,
+      "penalty_down": 85,
+      "penalty_up": 85,
+      "strict_frame": 1,
+      "action_id": 129
+    },
+    {
+      "first_step_down": 20,
+      "penalty_down": 85,
+      "penalty_up": 90,
+      "strict_frame": 0,
+      "action_id": 130
+    },
+    {
+      "first_step_down": 20,
+      "penalty_down": 85,
+      "penalty_up": 90,
+      "strict_frame": 1,
+      "action_id": 131
+    },
+    {
+      "first_step_down": 20,
+      "penalty_down": 85,
+      "penalty_up": 95,
+      "strict_frame": 0,
+      "action_id": 132
+    },
+    {
+      "first_step_down": 20,
+      "penalty_down": 85,
+      "penalty_up": 95,
+      "strict_frame": 1,
+      "action_id": 133
+    },
+    {
+      "first_step_down": 20,
+      "penalty_down": 85,
+      "penalty_up": 98,
+      "strict_frame": 0,
+      "action_id": 134
+    },
+    {
+      "first_step_down": 20,
+      "penalty_down": 85,
+      "penalty_up": 98,
+      "strict_frame": 1,
+      "action_id": 135
+    },
+    {
+      "first_step_down": 20,
+      "penalty_down": 90,
+      "penalty_up": 85,
+      "strict_frame": 0,
+      "action_id": 136
+    },
+    {
+      "first_step_down": 20,
+      "penalty_down": 90,
+      "penalty_up": 85,
+      "strict_frame": 1,
+      "action_id": 137
+    },
+    {
+      "first_step_down": 20,
+      "penalty_down": 90,
+      "penalty_up": 90,
+      "strict_frame": 0,
+      "action_id": 138
+    },
+    {
+      "first_step_down": 20,
+      "penalty_down": 90,
+      "penalty_up": 90,
+      "strict_frame": 1,
+      "action_id": 139
+    },
+    {
+      "first_step_down": 20,
+      "penalty_down": 90,
+      "penalty_up": 95,
+      "strict_frame": 0,
+      "action_id": 140
+    },
+    {
+      "first_step_down": 20,
+      "penalty_down": 90,
+      "penalty_up": 95,
+      "strict_frame": 1,
+      "action_id": 141
+    },
+    {
+      "first_step_down": 20,
+      "penalty_down": 90,
+      "penalty_up": 98,
+      "strict_frame": 0,
+      "action_id": 142
+    },
+    {
+      "first_step_down": 20,
+      "penalty_down": 90,
+      "penalty_up": 98,
+      "strict_frame": 1,
+      "action_id": 143
+    },
+    {
+      "first_step_down": 20,
+      "penalty_down": 95,
+      "penalty_up": 85,
+      "strict_frame": 0,
+      "action_id": 144
+    },
+    {
+      "first_step_down": 20,
+      "penalty_down": 95,
+      "penalty_up": 85,
+      "strict_frame": 1,
+      "action_id": 145
+    },
+    {
+      "first_step_down": 20,
+      "penalty_down": 95,
+      "penalty_up": 90,
+      "strict_frame": 0,
+      "action_id": 146
+    },
+    {
+      "first_step_down": 20,
+      "penalty_down": 95,
+      "penalty_up": 90,
+      "strict_frame": 1,
+      "action_id": 147
+    },
+    {
+      "first_step_down": 20,
+      "penalty_down": 95,
+      "penalty_up": 95,
+      "strict_frame": 0,
+      "action_id": 148
+    },
+    {
+      "first_step_down": 20,
+      "penalty_down": 95,
+      "penalty_up": 95,
+      "strict_frame": 1,
+      "action_id": 149
+    },
+    {
+      "first_step_down": 20,
+      "penalty_down": 95,
+      "penalty_up": 98,
+      "strict_frame": 0,
+      "action_id": 150
+    },
+    {
+      "first_step_down": 20,
+      "penalty_down": 95,
+      "penalty_up": 98,
+      "strict_frame": 1,
+      "action_id": 151
+    },
+    {
+      "first_step_down": 20,
+      "penalty_down": 98,
+      "penalty_up": 85,
+      "strict_frame": 0,
+      "action_id": 152
+    },
+    {
+      "first_step_down": 20,
+      "penalty_down": 98,
+      "penalty_up": 85,
+      "strict_frame": 1,
+      "action_id": 153
+    },
+    {
+      "first_step_down": 20,
+      "penalty_down": 98,
+      "penalty_up": 90,
+      "strict_frame": 0,
+      "action_id": 154
+    },
+    {
+      "first_step_down": 20,
+      "penalty_down": 98,
+      "penalty_up": 90,
+      "strict_frame": 1,
+      "action_id": 155
+    },
+    {
+      "first_step_down": 20,
+      "penalty_down": 98,
+      "penalty_up": 95,
+      "strict_frame": 0,
+      "action_id": 156
+    },
+    {
+      "first_step_down": 20,
+      "penalty_down": 98,
+      "penalty_up": 95,
+      "strict_frame": 1,
+      "action_id": 157
+    },
+    {
+      "first_step_down": 20,
+      "penalty_down": 98,
+      "penalty_up": 98,
+      "strict_frame": 0,
+      "action_id": 158
+    },
+    {
+      "first_step_down": 20,
+      "penalty_down": 98,
+      "penalty_up": 98,
+      "strict_frame": 1,
+      "action_id": 159
+    },
+    {
+      "first_step_down": 25,
+      "penalty_down": 85,
+      "penalty_up": 85,
+      "strict_frame": 0,
+      "action_id": 160
+    },
+    {
+      "first_step_down": 25,
+      "penalty_down": 85,
+      "penalty_up": 85,
+      "strict_frame": 1,
+      "action_id": 161
+    },
+    {
+      "first_step_down": 25,
+      "penalty_down": 85,
+      "penalty_up": 90,
+      "strict_frame": 0,
+      "action_id": 162
+    },
+    {
+      "first_step_down": 25,
+      "penalty_down": 85,
+      "penalty_up": 90,
+      "strict_frame": 1,
+      "action_id": 163
+    },
+    {
+      "first_step_down": 25,
+      "penalty_down": 85,
+      "penalty_up": 95,
+      "strict_frame": 0,
+      "action_id": 164
+    },
+    {
+      "first_step_down": 25,
+      "penalty_down": 85,
+      "penalty_up": 95,
+      "strict_frame": 1,
+      "action_id": 165
+    },
+    {
+      "first_step_down": 25,
+      "penalty_down": 85,
+      "penalty_up": 98,
+      "strict_frame": 0,
+      "action_id": 166
+    },
+    {
+      "first_step_down": 25,
+      "penalty_down": 85,
+      "penalty_up": 98,
+      "strict_frame": 1,
+      "action_id": 167
+    },
+    {
+      "first_step_down": 25,
+      "penalty_down": 90,
+      "penalty_up": 85,
+      "strict_frame": 0,
+      "action_id": 168
+    },
+    {
+      "first_step_down": 25,
+      "penalty_down": 90,
+      "penalty_up": 85,
+      "strict_frame": 1,
+      "action_id": 169
+    },
+    {
+      "first_step_down": 25,
+      "penalty_down": 90,
+      "penalty_up": 90,
+      "strict_frame": 0,
+      "action_id": 170
+    },
+    {
+      "first_step_down": 25,
+      "penalty_down": 90,
+      "penalty_up": 90,
+      "strict_frame": 1,
+      "action_id": 171
+    },
+    {
+      "first_step_down": 25,
+      "penalty_down": 90,
+      "penalty_up": 95,
+      "strict_frame": 0,
+      "action_id": 172
+    },
+    {
+      "first_step_down": 25,
+      "penalty_down": 90,
+      "penalty_up": 95,
+      "strict_frame": 1,
+      "action_id": 173
+    },
+    {
+      "first_step_down": 25,
+      "penalty_down": 90,
+      "penalty_up": 98,
+      "strict_frame": 0,
+      "action_id": 174
+    },
+    {
+      "first_step_down": 25,
+      "penalty_down": 90,
+      "penalty_up": 98,
+      "strict_frame": 1,
+      "action_id": 175
+    },
+    {
+      "first_step_down": 25,
+      "penalty_down": 95,
+      "penalty_up": 85,
+      "strict_frame": 0,
+      "action_id": 176
+    },
+    {
+      "first_step_down": 25,
+      "penalty_down": 95,
+      "penalty_up": 85,
+      "strict_frame": 1,
+      "action_id": 177
+    },
+    {
+      "first_step_down": 25,
+      "penalty_down": 95,
+      "penalty_up": 90,
+      "strict_frame": 0,
+      "action_id": 178
+    },
+    {
+      "first_step_down": 25,
+      "penalty_down": 95,
+      "penalty_up": 90,
+      "strict_frame": 1,
+      "action_id": 179
+    },
+    {
+      "first_step_down": 25,
+      "penalty_down": 95,
+      "penalty_up": 95,
+      "strict_frame": 0,
+      "action_id": 180
+    },
+    {
+      "first_step_down": 25,
+      "penalty_down": 95,
+      "penalty_up": 95,
+      "strict_frame": 1,
+      "action_id": 181
+    },
+    {
+      "first_step_down": 25,
+      "penalty_down": 95,
+      "penalty_up": 98,
+      "strict_frame": 0,
+      "action_id": 182
+    },
+    {
+      "first_step_down": 25,
+      "penalty_down": 95,
+      "penalty_up": 98,
+      "strict_frame": 1,
+      "action_id": 183
+    },
+    {
+      "first_step_down": 25,
+      "penalty_down": 98,
+      "penalty_up": 85,
+      "strict_frame": 0,
+      "action_id": 184
+    },
+    {
+      "first_step_down": 25,
+      "penalty_down": 98,
+      "penalty_up": 85,
+      "strict_frame": 1,
+      "action_id": 185
+    },
+    {
+      "first_step_down": 25,
+      "penalty_down": 98,
+      "penalty_up": 90,
+      "strict_frame": 0,
+      "action_id": 186
+    },
+    {
+      "first_step_down": 25,
+      "penalty_down": 98,
+      "penalty_up": 90,
+      "strict_frame": 1,
+      "action_id": 187
+    },
+    {
+      "first_step_down": 25,
+      "penalty_down": 98,
+      "penalty_up": 95,
+      "strict_frame": 0,
+      "action_id": 188
+    },
+    {
+      "first_step_down": 25,
+      "penalty_down": 98,
+      "penalty_up": 95,
+      "strict_frame": 1,
+      "action_id": 189
+    },
+    {
+      "first_step_down": 25,
+      "penalty_down": 98,
+      "penalty_up": 98,
+      "strict_frame": 0,
+      "action_id": 190
+    },
+    {
+      "first_step_down": 25,
+      "penalty_down": 98,
+      "penalty_up": 98,
+      "strict_frame": 1,
+      "action_id": 191
+    }
+  ],
+  "num_samples": 1,
+  "seed": 42,
+  "samples": [
+    {
+      "first_step_down": 10,
+      "penalty_down": 90,
+      "penalty_up": 85,
+      "strict_frame": 0,
+      "action_id": 72
+    }
+  ]
+}

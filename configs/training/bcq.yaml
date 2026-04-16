@@ -1,0 +1,24 @@
+# DiscreteBCQ training configuration
+algorithm: DiscreteBCQ
+device: "cuda:0"
+
+n_steps: 100000
+batch_size: 256
+
+# BCQ-specific hyperparameters
+action_flexibility: 0.3   # Threshold for action constraint
+
+# Network architecture
+encoder:
+  hidden_units: [256, 256]
+  activation: relu
+
+# Optimizer
+learning_rate: 0.0003
+gamma: 0.99
+
+# Evaluation
+eval_interval: 5000
+
+# Output
+save_dir: "models/bcq"

@@ -1,0 +1,25 @@
+# Data collection configuration for QGTF-driven offline dataset collector.
+
+qgtf_root: "D:\\D_Code_2\\QGTF-client\\QGTF_Client\\QGTF_Client"
+qgtf_log_root: "D:\\D_Code_2\\QGTF-client\\QGTF_Client\\QGTF_Client\\log"
+
+# UNC path to rl_parse.py for .bin -> .csv conversion
+rl_parse_script: "\\\\gaming-sh01-lnx\\workspace\\zehuixie\\code\\Kaanapali\\AU_LINUX_ANDROID_LA.QSSI.16.0.R1.11.00.00.1274.064\\external\\perfetto\\dvfs_controller\\tools\\rl_parse.py"
+
+# Device-side paths
+device_bin_dir: "/data/local/tmp"
+device_prefix: "node_dataset"
+
+# Collection parameters
+warmup_discard_s: 5
+poll_interval_s: 0.2
+idle_timeout_s: 300
+max_rounds: 0  # 0 = unlimited
+
+# Validation: required non-zero fields
+required_nonzero_fields:
+  - gpu_usage_pct
+  - fence_count
+  - fence_start_ts_ns
+  - fence_end_ts_ns
+  - fence_avg_latency_ms
