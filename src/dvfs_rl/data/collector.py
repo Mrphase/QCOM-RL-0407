@@ -212,6 +212,15 @@ class QGTFCollector:
         self.device = DeviceCollector(adb=adb, out_dir=out_dir)
         self.out_dir = out_dir
         self.results: List[RoundRecord] = []
+        self.round_idx: int = 0
+        self.current_round: Optional[RoundRecord] = None
+        self.current_config: RoundConfig = RoundConfig()
+        self.current_log_file: Optional[Path] = None
+        self.current_fp = None
+        self.last_line_time: float = time.time()
+        self.max_rounds: int = cfg.get("max_rounds", 0)
+        self.read_existing: bool = cfg.get("read_existing", False)
+        self._attached_once: bool = False
 
     def save_manifest(self) -> None:
         manifest_path = self.out_dir / "qgtf_collection_manifest.json"
@@ -224,3 +233,365 @@ class QGTFCollector:
                 },
                 fp, indent=2, ensure_ascii=False,
             )
+
+    def find_latest_log_file(self) -> Optional[Path]:
+        if not self.qgtf_log_root.exists():
+            return None
+
+        candidates = [path for path in self.qgtf_log_root.glob("*/00log.txt") if path.is_file()]
+        if not candidates:
+            return None
+
+        return max(candidates, key=lambda path: (path.stat().st_mtime, path.stat().st_ctime))
+
+    def switch_log_if_needed(self) -> None:
+        """Detect a newer QGTF 00log.txt and open it for tailing."""
+        latest = self.find_latest_log_file()
+        if latest is None:
+            return
+        if self.current_log_file == latest and self.current_fp is not None:
+            return
+
+        if self.current_fp is not None:
+            self.current_fp.close()
+            self.current_fp = None
+
+        self.current_log_file = latest
+        self.current_fp = latest.open("r", encoding="utf-8", errors="ignore")
+        if not self._attached_once and not self.read_existing:
+            self.current_fp.seek(0, os.SEEK_END)
+        else:
+            self.current_fp.seek(0)
+        self._attached_once = True
+        logger.info("Switched to %s", latest)
+
+    def parse_gc(self, gc_str: str) -> Dict[str, str]:
+        tokens = gc_str.split("_") if gc_str else []
+        parsed = {
+            "fps": "",
+            "vsync": "",
+            "perf": "",
+            "scene": "",
+            "vq": "",
+            "resolution": "",
+            "api": tokens[-1] if tokens else "",
+        }
+
+        if len(tokens) >= 2 and tokens[0].lower() == "fps":
+            parsed["fps"] = "_".join(tokens[:2])
+        if len(tokens) >= 3:
+            parsed["vsync"] = tokens[2]
+        if len(tokens) >= 4:
+            parsed["perf"] = tokens[3]
+
+        api_idx = len(tokens) - 1 if tokens else 0
+        vq_idx = None
+        res_idx = None
+        for idx, token in enumerate(tokens):
+            if token == "vq" or token.startswith("vq"):
+                vq_idx = idx
+                break
+        for idx, token in enumerate(tokens):
+            if token == "res" or token.startswith("res"):
+                res_idx = idx
+                break
+
+        scene_start = 4 if len(tokens) > 4 else len(tokens)
+        scene_end = min(idx for idx in [vq_idx, res_idx, api_idx] if idx is not None)
+        if scene_start < scene_end:
+            parsed["scene"] = "_".join(tokens[scene_start:scene_end])
+
+        if vq_idx is not None:
+            vq_end = res_idx if res_idx is not None and res_idx > vq_idx else api_idx
+            parsed["vq"] = "_".join(tokens[vq_idx:vq_end])
+
+        if res_idx is not None:
+            parsed["resolution"] = "_".join(tokens[res_idx:api_idx])
+
+        return parsed
+
+    def parse_folder_meta(self, log_file: Path) -> Tuple[str, str, str]:
+        """Extract (game_name, device_name, serial) from a QGTF log folder name.
+
+        QGTF folders follow the pattern ``<date>_<time>_<game>-<device>-<serial>``.
+        """
+        folder = log_file.parent.name
+        try:
+            tail = folder.split("_", 2)[2]
+            game, device, serial = tail.rsplit("-", 2)
+            return game, device, serial
+        except (ValueError, IndexError):
+            return "", "", ""
+
+    def extract_line_ts(self, line: str) -> str:
+        """Return the ``HH:MM:SS.mmm`` timestamp from *line*, or a fallback now-stamp."""
+        match = LOG_TS_RE.search(line)
+        if match:
+            return match.group(1)
+        return datetime.now().strftime("%H:%M:%S.%f")[:-3]
+
+    def make_round_stem(self, round_idx: int, config: RoundConfig, game_name: str) -> str:
+        """Build a descriptive file-name stem for a round's data artefacts."""
+        parts = [
+            self.prefix,
+            f"r{round_idx:03d}",
+            _sanitize(game_name),
+            _sanitize(config.fps),
+            _sanitize(config.scene),
+            _sanitize(config.api),
+        ]
+        return "_".join(p for p in parts if p and p != "na")
+
+    def parse_config(self, line: str) -> RoundConfig:
+        config = RoundConfig(
+            raw_line=line.strip(),
+            parsed_at=datetime.now().isoformat(timespec="seconds"),
+        )
+        match = CONFIG_RE.search(line)
+        if not match:
+            return config
+
+        config.os_res = match.group(1)
+        config.gc = match.group(2)
+        config.gs_res = match.group(3)
+        config.ps_res = match.group(4)
+        config.hwfps = match.group(5)
+
+        gc_meta = self.parse_gc(config.gc)
+        config.fps = gc_meta.get("fps", "")
+        config.vsync = gc_meta.get("vsync", "")
+        config.perf = gc_meta.get("perf", "")
+        config.scene = gc_meta.get("scene", "")
+        config.vq = gc_meta.get("vq", "")
+        config.resolution = gc_meta.get("resolution", "")
+        config.api = gc_meta.get("api", "")
+        return config
+
+    def start_round(self, line: str) -> None:
+        """Handle a ``Record begin......`` marker.
+
+        Increments the round counter, creates a new :class:`RoundRecord`,
+        and starts on-device collection.  If the previous round is still
+        active (overlapping begin), it is force-stopped first.
+        """
+        if self.current_round is not None:
+            logger.warning(
+                "Start marker received while previous round still active; forcing reset"
+            )
+            try:
+                self.device.stop_collection()
+            except Exception:
+                pass
+            self.current_round.status = "error: overlapping begin"
+            self.results.append(self.current_round)
+            self.current_round = None
+
+        if self.current_log_file is None:
+            raise RuntimeError("No active log file when Record begin is received")
+
+        self.round_idx += 1
+        game_name, device_name, serial = self.parse_folder_meta(self.current_log_file)
+        stem = self.make_round_stem(
+            self.round_idx, self.current_config, game_name or "game",
+        )
+
+        record = RoundRecord(
+            round_idx=self.round_idx,
+            log_file=str(self.current_log_file),
+            log_dir=str(self.current_log_file.parent),
+            log_folder=self.current_log_file.parent.name,
+            game_name=game_name,
+            device_name=device_name,
+            serial=serial,
+            config=asdict(self.current_config),
+            begin_line=line.strip(),
+            begin_ts=self.extract_line_ts(line),
+            status="collecting",
+        )
+
+        logger.info(
+            "round=%d ts=%s config=%s",
+            self.round_idx, record.begin_ts, self.current_config.gc,
+        )
+        self.device.start_collection(prefix=self.prefix)
+        record.status = "running"
+        self.current_round = record
+        self._current_stem = stem
+
+    def stop_round(self, line: str) -> None:
+        """Handle a ``Record stop......`` marker.
+
+        Stops device collection, pulls the binary, parses it to CSV,
+        validates the result and appends to :pyattr:`results`.
+        """
+        if self.current_round is None:
+            logger.warning("Record stop seen before Record begin; ignoring")
+            return
+
+        self.current_round.stop_line = line.strip()
+        self.current_round.stop_ts = self.extract_line_ts(line)
+        self.current_round.collector_status_line = self.device.stop_collection()
+
+        stem = getattr(self, "_current_stem", f"{self.prefix}_r{self.current_round.round_idx:03d}")
+        bin_path = self.device.pull_bin(self.prefix, stem)
+
+        if bin_path:
+            csv_path, validation = self.device.parse_bin(
+                bin_path, self.rl_parse_script, warmup_s=self.warmup_s,
+            )
+            self.current_round.bin_file = str(bin_path)
+            self.current_round.csv_file = str(csv_path)
+            self.current_round.validation = validation
+            self.current_round.status = "ok" if validation.get("valid") else "invalid"
+        else:
+            self.current_round.status = "no_data"
+            self.current_round.validation = {"valid": False, "error": "no bin"}
+
+        logger.info(
+            "round=%d ts=%s status=%s",
+            self.current_round.round_idx,
+            self.current_round.stop_ts,
+            self.current_round.status,
+        )
+        self.results.append(self.current_round)
+        self.current_round = None
+        self.save_manifest()
+
+    def update_post_round_markers(self, line: str) -> None:
+        """Check post-round tags and annotate the current or most recent round."""
+        target = (
+            self.current_round
+            if self.current_round is not None
+            else (self.results[-1] if self.results else None)
+        )
+        if target is None:
+            return
+
+        if ROUND_RESULT_TAG in line:
+            target.result_generated = True
+        if MIN_FPS_TAG in line:
+            match = MIN_FPS_RE.search(line)
+            if match:
+                target.min_fps_threshold = int(match.group(1))
+        if KILL_TAG in line:
+            target.kill_line = line.strip()
+        if COOLDOWN_TAG in line:
+            target.cooldown_seen = True
+
+    def handle_line(self, line: str) -> None:
+        """Dispatch a single log line to the appropriate handler."""
+        self.last_line_time = time.time()
+        text = line.strip()
+        if not text:
+            return
+
+        if CONFIG_TAG in text:
+            self.current_config = self.parse_config(text)
+            logger.debug("config=%s", self.current_config.gc)
+            if self.current_round is None:
+                return
+
+        if RECORD_BEGIN in text:
+            self.start_round(text)
+            return
+
+        if RECORD_STOP in text:
+            self.stop_round(text)
+            return
+
+        if any(tag in text for tag in (ROUND_RESULT_TAG, MIN_FPS_TAG, KILL_TAG, COOLDOWN_TAG)):
+            self.update_post_round_markers(text)
+            if ROUND_RESULT_TAG in text:
+                logger.info("post-round: %s", text)
+
+    def follow(self) -> None:
+        """Main collection loop: setup device, tail logs, dispatch lines.
+
+        Exits when *idle_timeout* elapses with no new log output or when
+        *max_rounds* completed rounds have been collected.
+        """
+        self.device.setup_device()
+        logger.info("Watching QGTF log root: %s", self.qgtf_log_root)
+        logger.info("Output dir: %s", self.out_dir)
+
+        while True:
+            self.switch_log_if_needed()
+            if self.current_fp is None:
+                time.sleep(self.poll_interval)
+                continue
+
+            line = self.current_fp.readline()
+            if not line:
+                if time.time() - self.last_line_time > self.idle_timeout:
+                    logger.warning("No new log line for %ds", self.idle_timeout)
+                    if self.current_round is not None:
+                        logger.warning("Forcing collection stop for active round")
+                        try:
+                            self.stop_round("TIMEOUT")
+                        except Exception as exc:
+                            logger.error("Timeout stop failed: %s", exc)
+                    self.save_manifest()
+                    break
+                time.sleep(self.poll_interval)
+                continue
+
+            self.handle_line(line)
+
+            if (
+                self.max_rounds > 0
+                and len(self.results) >= self.max_rounds
+                and self.current_round is None
+            ):
+                logger.info("Reached max_rounds=%d", self.max_rounds)
+                self.save_manifest()
+                break
+
+        ok_count = sum(1 for r in self.results if r.status == "ok")
+        valid_count = sum(
+            1 for r in self.results if r.validation.get("valid")
+        )
+        logger.info(
+            "%d/%d rounds collected, %d/%d passed validation",
+            ok_count, len(self.results), valid_count, len(self.results),
+        )
+
+    def run_collection(
+        self,
+        n_rounds: int = 0,
+        idle_timeout_s: float = 0,
+        read_existing: bool = False,
+    ) -> List[RoundRecord]:
+        """Public entry point for data collection.
+
+        Parameters
+        ----------
+        n_rounds:
+            Maximum number of rounds to collect.  `0` means unlimited
+            (fall back to the value already set from the config file).
+        idle_timeout_s:
+            Override *idle_timeout* (seconds).  `0` keeps the existing
+            value loaded from the config file.
+        read_existing:
+            If `True` the log file is read from the beginning instead
+            of seeking to the end.
+
+        Returns
+        -------
+        List[RoundRecord]
+            The collected round records (same as `self.results`).
+        """
+        if n_rounds > 0:
+            self.max_rounds = n_rounds
+        if idle_timeout_s > 0:
+            self.idle_timeout = idle_timeout_s
+        self.read_existing = read_existing
+
+        logger.info(
+            "run_collection: max_rounds=%d idle_timeout=%ds read_existing=%s",
+            self.max_rounds,
+            self.idle_timeout,
+            self.read_existing,
+        )
+        self.follow()
+        return self.results
+

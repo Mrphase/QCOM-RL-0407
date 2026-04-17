@@ -9,11 +9,12 @@ from typing import List, Optional
 class ADB:
     """Thin wrapper around adb CLI commands."""
 
-    def __init__(self, serial: str = ""):
+    def __init__(self, serial: str = "", binary: str = "adb"):
         self.serial = serial.strip()
+        self.binary = binary
 
     def _base_cmd(self) -> List[str]:
-        cmd = ["adb"]
+        cmd = [self.binary]
         if self.serial:
             cmd += ["-s", self.serial]
         return cmd
@@ -91,3 +92,46 @@ class ADB:
         except Exception:
             pass
         return 0.0
+
+    def get_fps(self) -> float:
+        """Read real-time FPS via SurfaceFlinger frame stats."""
+        try:
+            raw = self.shell(
+                "dumpsys SurfaceFlinger --latency 'SurfaceView'",
+                timeout=3,
+            )
+            lines = [l.strip() for l in raw.splitlines() if l.strip()]
+            if len(lines) < 3:
+                return 0.0
+            timestamps = []
+            for line in lines[1:]:
+                parts = line.split()
+                if len(parts) >= 3:
+                    ts = int(parts[1])
+                    if ts > 0:
+                        timestamps.append(ts)
+            if len(timestamps) < 2:
+                return 0.0
+            duration_s = (timestamps[-1] - timestamps[0]) / 1e9
+            if duration_s <= 0:
+                return 0.0
+            return (len(timestamps) - 1) / duration_s
+        except Exception:
+            return 0.0
+
+    def get_gpu_power_mw(self) -> float:
+        """Read GPU power in milliwatts from sysfs or battery fallback."""
+        try:
+            raw = self.shell("cat /sys/class/kgsl/kgsl-3d0/devfreq/gpu_power")
+            return float(raw)
+        except Exception:
+            pass
+        try:
+            raw = self.shell(
+                "cat /sys/class/power_supply/battery/current_now",
+            )
+            current_ua = float(raw)
+            return abs(current_ua) / 1000.0
+        except Exception:
+            return 0.0
+

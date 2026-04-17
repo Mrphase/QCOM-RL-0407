@@ -8,38 +8,39 @@ from pathlib import Path
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Collect DVFS data from Android device")
-    parser.add_argument("--config", type=Path, default=Path("configs/collection.yaml"))
-    parser.add_argument("--action-config", type=Path, default=Path("configs/dcvs_action_space.json"))
-    parser.add_argument("--n-rounds", type=int, default=10, help="Number of data collection rounds")
-    parser.add_argument("--round-duration", type=float, default=120, help="Seconds per round")
-    parser.add_argument("--policy", type=str, default="random", choices=["random", "sweep", "fixed"])
-    parser.add_argument("--fixed-action", type=int, default=0)
-    parser.add_argument("--output-dir", type=Path, default=Path("data/raw"))
-    parser.add_argument("--serial", type=str, default=None, help="ADB device serial")
+    parser.add_argument("--config", type=Path, default=Path("configs/collection.yaml"),
+                        help="Path to collection YAML config")
+    parser.add_argument("--n-rounds", type=int, default=0,
+                        help="Number of data collection rounds (0 = unlimited)")
+    parser.add_argument("--idle-timeout", type=float, default=0,
+                        help="Override idle timeout in seconds (0 = use config)")
+    parser.add_argument("--read-existing", action="store_true",
+                        help="Read log from beginning instead of tailing")
+    parser.add_argument("--output-dir", type=Path, default=Path("data/raw"),
+                        help="Directory for collected data")
+    parser.add_argument("--serial", type=str, default="",
+                        help="ADB device serial")
     args = parser.parse_args()
 
     from dvfs_rl.data.collector import QGTFCollector
-    import yaml
-
-    with open(args.config, "r", encoding="utf-8") as f:
-        config = yaml.safe_load(f)
 
     collector = QGTFCollector(
-        config=config,
-        action_config_path=args.action_config,
-        output_dir=args.output_dir,
-        serial=args.serial,
+        out_dir=args.output_dir,
+        config_path=args.config,
+        device_serial=args.serial,
     )
 
-    print(f"Starting {args.n_rounds} collection rounds ({args.round_duration}s each)")
-    print(f"Policy: {args.policy}, Output: {args.output_dir}")
+    print(f"Starting collection (max_rounds={args.n_rounds}, idle_timeout={args.idle_timeout}s)")
+    print(f"Output: {args.output_dir}")
 
-    collector.run_collection(
+    results = collector.run_collection(
         n_rounds=args.n_rounds,
-        round_duration_s=args.round_duration,
-        policy=args.policy,
-        fixed_action_id=args.fixed_action,
+        idle_timeout_s=args.idle_timeout,
+        read_existing=args.read_existing,
     )
+
+    ok = sum(1 for r in results if r.status == "ok")
+    print(f"Done: {ok}/{len(results)} rounds collected successfully")
 
 
 if __name__ == "__main__":

@@ -1,35 +1,73 @@
 # Ralphy Configuration
 # https://github.com/michaelshimeles/ralphy
 
-# Project info (auto-detected, edit if needed)
+# 项目信息
 project:
   name: "QCOM-RL-0407"
   language: "Python"
-  framework: ""
-  description: ""  # Add a brief description
+  framework: "gymnasium, d3rlpy, pytorch"
+  description: "离线 RL 驱动的 GPU DVFS 参数自动调优框架"
 
-# Commands (auto-detected from package.json/pyproject.toml)
+# 命令
 commands:
-  test: "pytest"
-  lint: "ruff check ."
-  build: ""
+  test: "pytest tests/ -v --tb=short"
+  lint: "ruff check src/ scripts/ tests/"
+  build: "pip install -e ."
 
-# Rules - instructions the AI MUST follow
-# These are injected into every prompt
+# 规则 - AI 必须遵守的指令, 注入到每个 prompt
 rules:
-  # Examples:
-  # - "Always use TypeScript strict mode"
-  # - "Follow the error handling pattern in src/utils/errors.ts"
-  # - "All API endpoints must have input validation with Zod"
-  # - "Use server actions instead of API routes in Next.js"
-  #
-  # Skills/playbooks (optional):
-  # - "Before coding, read and follow any relevant skill/playbook docs under .opencode/skills, .claude/skills, or .github/skills."
+  # 架构约束
+  - "所有新代码必须放在 src/dvfs_rl/ 包内或 scripts/ 目录下"
+  - "新模块必须遵循现有的 import 风格: from dvfs_rl.xxx import yyy"
+  - "所有 agent 必须继承 src/dvfs_rl/agents/base.py 的 BaseAgent"
+  - "所有 simulator backend 必须实现 reset() 和 step(action_id) 接口"
+  - "环境必须通过 DVFSEnv 的 backend 参数切换, 不要绕过 dvfs_env.py"
 
-# Boundaries - files/folders the AI should not modify
+  # 代码风格
+  - "Python 代码使用 type hints, 遵循现有的 from __future__ import annotations 风格"
+  - "使用 pathlib.Path 而非 os.path"
+  - "日志使用 dvfs_rl.utils.logging.get_logger(), 不要用 print() 做日志"
+  - "配置文件使用 YAML 格式, 放在 configs/ 目录"
+
+  # 测试约束
+  - "所有测试使用 unittest.mock 避免真实 ADB/设备调用"
+  - "测试文件命名: tests/test_<module>.py"
+  - "新功能必须有对应测试, 测试用 dummy log 或 mock 数据"
+
+  # 安全约束
+  - "不要硬编码设备 serial 或 IP 地址"
+  - "ADB 操作必须通过 src/dvfs_rl/utils/adb.py 的 ADB 类, 不要直接 subprocess.run('adb ...')"
+
+  # 工作流
+  - "优先使用 subagent 并行处理独立任务 (如: 同时写代码和写测试)"
+  - "每个任务完成后运行 pytest tests/ -v --tb=short 验证不破坏现有测试"
+  - "参考原 QCOM-RL 代码时, 只参考逻辑, 不要复制粘贴 - 写符合新架构的干净代码"
+
+# 边界 - AI 不应修改的文件/目录
 boundaries:
   never_touch:
-    # Examples:
-    # - "src/legacy/**"
-    # - "migrations/**"
-    # - "*.lock"
+    # 原始仓库 (只读参考)
+    - "D:\\D_Code_2\\QCOM-RL\\**"
+    # 已稳定的核心模块 - 只能追加方法, 不能重写
+    - "src/dvfs_rl/simulator/dummy_sim.py"
+    - "src/dvfs_rl/simulator/replay_sim.py"
+    - "src/dvfs_rl/utils/action_space.py"
+    - "src/dvfs_rl/utils/state_space.py"
+    - "src/dvfs_rl/data/reward.py"
+    - "src/dvfs_rl/data/dataset.py"
+    - "src/dvfs_rl/data/parser.py"
+    # 配置文件 - 不要改动作空间和奖励定义
+    - "configs/dcvs_action_space.json"
+    - "configs/reward.yaml"
+    - "configs/training/**"
+    # 数据和文档中的面试/人员文件
+    - "docs/intern_interview_round1.md"
+    - "docs/王思涵.md"
+    - "docs/袁成睿.md"
+    - "docs/袁浩桐.md"
+    - "docs/郭鹏凯.md"
+    - "docs/阮鉴宇.md"
+    - "data/**"
+    # 构建配置
+    - "pyproject.toml"
+    - "setup.py"

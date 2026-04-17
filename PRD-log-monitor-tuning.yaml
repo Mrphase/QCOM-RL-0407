@@ -1,0 +1,186 @@
+tasks:
+  - title: 补全 QGTFCollector 的 find_latest_log_file 和 switch_log_if_needed
+    completed: true
+    description: >
+      在 src/dvfs_rl/data/collector.py 的 QGTFCollector 中添加:
+
+      1. find_latest_log_file(): glob self.qgtf_log_root 下 */00log.txt, 返回 mtime
+      最新的
+
+      2. switch_log_if_needed(): 跟踪 current_log_file/current_fp/_attached_once,
+         首次 attach 且非 read_existing 时 seek 到 EOF, 否则 seek 到 0
+      参考: D:\D_Code_2\QCOM-RL\collect_qgtf_dataset.py 339-366 行
+  - title: 补全 QGTFCollector 的 parse_config 和 parse_gc
+    completed: true
+    description: >
+      在 src/dvfs_rl/data/collector.py 的 QGTFCollector 中添加:
+
+      1. parse_gc(gc_str): 从 GC token 字符串提取
+      fps/vsync/perf/scene/vq/resolution/api
+
+      2. parse_config(line): 用 CONFIG_RE (模块顶部已定义) 解析 Current_Config= 行, 返回
+      RoundConfig
+
+      参考: D:\D_Code_2\QCOM-RL\collect_qgtf_dataset.py 367-430 行
+  - title: 补全 QGTFCollector 的辅助方法
+    completed: true
+    description: |
+      在 src/dvfs_rl/data/collector.py 的 QGTFCollector 中添加:
+      1. parse_folder_meta(log_file) -> (game_name, device_name, serial)
+      2. extract_line_ts(line) -> 从 LOG_TS_RE 提取时间戳字符串
+      3. make_round_stem(round_idx, config, game_name) -> 文件名 stem
+      参考: D:\D_Code_2\QCOM-RL\collect_qgtf_dataset.py 431-456 行
+  - title: 补全 QGTFCollector 的 start_round 和 stop_round
+    completed: true
+    description: >
+      在 src/dvfs_rl/data/collector.py 的 QGTFCollector 中添加:
+
+      1. start_round(line): 收到 "Record begin......" 时, 递增 round_idx, 创建
+      RoundRecord,
+         调用 self.device.start_collection(), 处理重叠 begin (强制停止上一轮)
+      2. stop_round(line): 收到 "Record stop......" 时, 调用
+      stop_collection/pull_bin/parse_bin,
+         更新 RoundRecord 验证结果, 追加到 self.results, 调用 save_manifest()
+      参考: D:\D_Code_2\QCOM-RL\collect_qgtf_dataset.py 457-530 行
+  - title: 补全 QGTFCollector 的 handle_line, update_post_round_markers, follow
+    completed: true
+    description: >
+      在 src/dvfs_rl/data/collector.py 的 QGTFCollector 中添加:
+
+      1. update_post_round_markers(line): 检查
+      ROUND_RESULT_TAG/MIN_FPS_TAG/KILL_TAG/COOLDOWN_TAG
+
+      2. handle_line(line): 分发到
+      parse_config/start_round/stop_round/update_post_round_markers
+
+      3. follow(): 主循环 - setup_device -> while True: switch_log -> readline ->
+      handle_line
+         处理 idle_timeout 和 max_rounds
+      参考: D:\D_Code_2\QCOM-RL\collect_qgtf_dataset.py 531-622 行
+  - title: 补全 run_collection 入口并修复 scripts/collect.py
+    completed: true
+    description: >
+      1. 在 QGTFCollector 中添加 run_collection() 作为公开入口, 接受 n_rounds 等参数, 调用
+      follow()
+
+      2. 更新 scripts/collect.py 使其构造参数与新 QGTFCollector.__init__ 签名匹配
+  - title: 用 dummy log 测试 QGTFCollector log 解析
+    completed: true
+    description: >
+      创建 tests/test_collector.py, 使用 dummy log 内容测试:
+
+      1. 创建一个 dummy log 字符串, 包含:
+         - "Current_Config=OS(1080x2400)-GC(fps_60_vsync_on_perf_high_scene1_vq_high_res_1080p_Vulkan)-GS(1)-PS(1)-HWFPS(60)"
+         - "Record begin......"
+         - "Record stop......"
+      2. 测试 parse_config 正确解析 Current_Config 行
+
+      3. 测试 parse_gc 正确提取各字段
+
+      4. 测试 handle_line 分发 (mock device, 喂入 dummy log 行)
+
+      5. 测试 find_latest_log_file (用 temp 目录创建 mock 00log.txt)
+
+      用 unittest.mock 避免真实 ADB/设备调用
+  - title: 创建 DeviceBackend 类
+    completed: true
+    description: >
+      创建 src/dvfs_rl/env/device_backend.py, 包含 DeviceBackend 类:
+
+      构造参数: action_space, state_space, reward_calc, adb (ADB 实例),
+        sample_window_s (默认 2.0), warmup_s (默认 3.0)
+      实现:
+
+      - reset(): 通过 adb 读取当前 GPU 指标, 返回初始 obs 向量
+
+      - step(action_id): 通过 adb.write_dcvs_params() 下发参数, sleep sample_window_s,
+        读取新指标, 计算 reward, 返回 (obs, reward, terminated, info)
+      - close(): 可选重置 DCVS 参数到默认值
+
+      参考: D:\D_Code_2\QCOM-RL\rl_gpu_tuner.py
+      get_gpu_frequency/get_gpu_busy/get_fps_from_monitor
+
+      复用已有 adb.get_gpu_freq_mhz() 和 adb.get_gpu_busy_pct(), 按需添加 adb.get_fps()
+  - title: 将 DeviceBackend 接入 DVFSEnv backend=device
+    completed: true
+    description: |
+      在 src/dvfs_rl/env/dvfs_env.py 中, 将 _create_backend 里 backend=="device" 的
+      NotImplementedError 替换为 DeviceBackend 实例化。
+      传入 action_space, state_space, reward_calc 和新 ADB 实例。
+      接受可选 serial kwarg 用于 ADB 设备选择。
+  - title: 用 mock ADB 测试 DeviceBackend
+    completed: true
+    description: |
+      创建 tests/test_device_backend.py:
+      1. Mock ADB 返回假的 GPU freq/busy/power 值
+      2. 测试 reset() 返回正确 obs 形状 (18-D float32)
+      3. 测试 step() 调用 write_dcvs_params 并返回 (obs, reward, terminated, info)
+      4. 测试 DVFSEnv(backend="device") 不再抛 NotImplementedError
+  - title: 创建 scripts/auto_tune.py 在线调优 CLI
+    completed: true
+    description: >
+      创建 scripts/auto_tune.py, 实现在线自动调优循环:
+
+      CLI 参数: --agent (cql/bcq/linucb/qtable), --model (模型路径),
+        --episode-duration (默认 140s), --action-interval (默认 10s),
+        --monitor-interval (默认 1s), --serial (ADB serial), --use-guardrail (flag)
+      循环逻辑 (参考 D:\D_Code_2\QCOM-RL\rl_gpu_tuner.py run_episode 350-497 行):
+        1. 创建 DVFSEnv(backend="device", serial=args.serial)
+        2. 加载 agent 和模型
+        3. obs = env.reset()
+        4. 主循环 episode_duration 秒:
+           - 每 monitor_interval: 从 env 读取 obs (或累积指标窗口)
+           - 每 action_interval: agent.select_action(obs) -> guardrail.filter() -> env.step(action)
+           - 记录: timestamp, fps, gpu_freq, power, action params
+        5. 保存 episode 历史到 data/raw/auto_tune_<timestamp>.csv
+  - title: 创建 scripts/monitor_and_tune.py 统一闭环入口
+    completed: true
+    description: |
+      创建 scripts/monitor_and_tune.py - 统一入口:
+        1. 监听 QGTF log (用 QGTFCollector.find_latest_log_file + follow 风格循环)
+        2. 检测到游戏运行 (Record begin) 时, 启动 DVFSEnv(backend="device") 自动调优
+        3. 游戏停止 (Record stop) 时, 停止调优, 保存 episode 数据
+        4. 支持 --agent, --model, --use-guardrail, --serial, --qgtf-log-root 参数
+      这就是 "监测 log → 判断游戏运行 → 自动调参" 的完整闭环。
+      保持精简: 复用 QGTFCollector 做 log 监听, DVFSEnv + agent 做调优。
+  - title: 用 dummy log 做闭环冒烟测试
+    completed: true
+    description: |
+      创建 tests/test_auto_tune.py, 用 dummy log 验证完整闭环:
+      1. 创建一个临时目录, 写入 dummy 00log.txt 文件, 内容包含:
+         - Current_Config 行
+         - "Record begin......" (触发游戏开始识别)
+         - 等待几秒
+         - "Record stop......" (触发游戏结束识别)
+      2. 用 DVFSEnv(backend="dummy") 替代真实设备
+      3. 加载 LinUCB agent, 运行 3 个 action interval, 验证:
+         - handle_line 正确识别了游戏开始/结束
+         - agent 被调用了 select_action
+         - 历史记录被保存
+      这样无需真实设备和游戏即可验证闭环逻辑。
+  - title: 更新 README.md 添加监测和调优章节
+    completed: true
+    description: |
+      在 README.md 中添加:
+      - "Log 监测与数据采集": 说明 scripts/collect.py 和 QGTFCollector.follow()
+      - "在线自动调优": 说明 scripts/auto_tune.py 和 scripts/monitor_and_tune.py
+      - "已实现功能" vs "待实现功能" 清单
+      保持现有章节不变。
+  - title: 更新 docs/architecture.md 添加 device backend 和调优循环
+    completed: true
+    description: >
+      在 docs/architecture.md 中添加:
+
+      - DeviceBackend 在模拟器层的位置
+
+      - auto_tune.py 和 monitor_and_tune.py 在脚本层的位置
+
+      - 新增 "在线调优数据流" 图: QGTF log -> QGTFCollector -> DVFSEnv(device) -> Agent ->
+      ADB -> 设备
+  - title: 运行 pytest tests/ -v 验证所有测试通过
+    completed: true
+    description: |
+      运行 pytest tests/ -v --tb=short。
+      所有现有测试 (test_env, test_reward, test_safety, test_simulator, test_utils)
+      加上新测试 (test_collector, test_device_backend, test_auto_tune) 必须全部通过。
+      修复新代码引入的任何 import 错误或类型不匹配。

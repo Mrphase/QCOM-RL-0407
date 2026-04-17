@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+*.egg
+dist/
+build/
+*.whl
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Data (keep .gitkeep)
+data/raw/*.csv
+data/raw/*.bin
+data/raw/*.npz
+data/processed/*.npz
+data/manifests/*.json
+!data/**/.gitkeep
+
+# Logs
+*.log
+.ralphy/logs/
+
+# Misc
+.pytest_cache/
+.mypy_cache/

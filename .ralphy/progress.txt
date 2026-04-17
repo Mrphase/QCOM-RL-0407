@@ -1,2 +1,17 @@
 # Ralphy Progress Log
 
+- [✓] 2026-04-16 15:09 - Add find_latest_log_file method to QGTFCollector
+- [✓] 2026-04-16 16:28 - 补全 QGTFCollector 的 parse_config 和 parse_gc
+- [✓] 2026-04-16 16:48 - 补全 QGTFCollector 的辅助方法
+- [✗] 2026-04-16 17:13 - 补全 QGTFCollector 的 start_round 和 stop_round
+- [✓] 2026-04-16 17:27 - 补全 QGTFCollector 的 handle_line, update_post_round_markers, follow
+- [✓] 2026-04-16 17:34 - 补全 run_collection 入口并修复 scripts/collect.py
+- [✓] 2026-04-16 17:46 - 用 dummy log 测试 QGTFCollector log 解析
+- [✓] 2026-04-16 17:56 - 创建 DeviceBackend 类
+- [✓] 2026-04-16 18:03 - 将 DeviceBackend 接入 DVFSEnv backend=device
+- [✓] 2026-04-16 18:07 - 用 mock ADB 测试 DeviceBackend
+- [✓] 2026-04-16 18:19 - 创建 scripts/auto_tune.py 在线调优 CLI
+- [✓] 2026-04-16 18:38 - 创建 scripts/monitor_and_tune.py 统一闭环入口
+- [✓] 2026-04-16 18:55 - 用 dummy log 做闭环冒烟测试
+- [✓] 2026-04-16 19:08 - 更新 README.md 添加监测和调优章节
+- [✓] 2026-04-16 19:15 - 更新 docs/architecture.md 添加 device backend 和调优循环

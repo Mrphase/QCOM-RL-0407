@@ -115,9 +115,19 @@ class DVFSEnv(gym.Env):
             )
 
         elif backend == "device":
-            raise NotImplementedError(
-                "Live device backend not yet implemented. "
-                "Use 'dummy' or 'replay' for offline development."
+            from dvfs_rl.env.device_backend import DeviceBackend
+            from dvfs_rl.utils.adb import ADB
+
+            serial = kwargs.get("serial") or kwargs.get("device_serial", "")
+            adb_binary = kwargs.get("adb_binary", "adb")
+            adb = kwargs.get("adb") or ADB(serial=serial, binary=adb_binary)
+            return DeviceBackend(
+                action_space=self.dvfs_action_space,
+                state_space=self.state_space,
+                reward_calc=self._reward_calc,
+                adb=adb,
+                sample_window_s=kwargs.get("sample_window_s", 2.0),
+                warmup_s=kwargs.get("warmup_s", 3.0),
             )
 
         else:
