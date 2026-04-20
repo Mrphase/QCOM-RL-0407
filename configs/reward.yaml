@@ -23,3 +23,20 @@ gpu_freq:
 power:
   baseline_mw: 6000.0
   scale_divisor: 400.0  # reward += (baseline - power) / divisor
+
+# Jank penalty component (based on JankInfo.h bitmask)
+# Only penalizes GPU-related jank that DCVS can influence.
+jank:
+  scale: 30.0  # reward -= scale * mean_jank_penalty
+  # Per-bit penalty weights (0.0 = ignore, 1.0 = max penalty)
+  weights:
+    0x1:   0.0   # DisplayHAL — hardware, not controllable
+    0x2:   0.3   # SurfaceFlingerCpuDeadlineMissed — partially CPU freq related
+    0x4:   1.0   # SurfaceFlingerGpuDeadlineMissed — directly DCVS controllable
+    0x8:   1.0   # AppDeadlineMissed — directly GPU freq controllable
+    0x10:  0.0   # PredictionError — system-side, not controllable
+    0x20:  0.1   # SurfaceFlingerScheduling — minor scheduling jitter
+    0x40:  0.5   # BufferStuffing — cascading effect from long frames
+    0x80:  0.2   # Unknown — conservative penalty
+    0x100: 0.5   # SurfaceFlingerStuffing — similar to BufferStuffing
+    0x200: 0.0   # Dropped — frame replaced by newer, not necessarily bad

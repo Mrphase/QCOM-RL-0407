@@ -3,7 +3,8 @@
 from __future__ import annotations
 
 import subprocess
-from typing import List, Optional
+import time as _time
+from typing import Dict, List, Optional
 
 
 class ADB:
@@ -120,12 +121,28 @@ class ADB:
             return 0.0
 
     def get_gpu_power_mw(self) -> float:
-        """Read GPU power in milliwatts from sysfs or battery fallback."""
+        """Read GPU power in milliwatts.
+
+        Fallback chain: powercap gpu counter → sysfs gpu_power → battery current.
+        """
+        # 1) powercap differential (quick 0.2s sample)
+        try:
+            e1 = int(self.shell("cat /sys/class/powercap/qpt:0:2/energy_uj"))
+            _time.sleep(0.2)
+            e2 = int(self.shell("cat /sys/class/powercap/qpt:0:2/energy_uj"))
+            delta = e2 - e1
+            if delta < 0:
+                delta += 1 << 64
+            return delta / (0.2 * 1000.0)
+        except Exception:
+            pass
+        # 2) sysfs gpu_power
         try:
             raw = self.shell("cat /sys/class/kgsl/kgsl-3d0/devfreq/gpu_power")
             return float(raw)
         except Exception:
             pass
+        # 3) battery current fallback
         try:
             raw = self.shell(
                 "cat /sys/class/power_supply/battery/current_now",
@@ -134,4 +151,41 @@ class ADB:
             return abs(current_ua) / 1000.0
         except Exception:
             return 0.0
+
+    # ── Powercap energy counters ─────────────────────────────────
+
+    POWERCAP_NODES = {
+        "soc":   "/sys/class/powercap/qpt:0:0/energy_uj",
+        "cpu_m": "/sys/class/powercap/qpt:0:1/energy_uj",
+        "gpu":   "/sys/class/powercap/qpt:0:2/energy_uj",
+        "nsp":   "/sys/class/powercap/qpt:0:3/energy_uj",
+    }
+
+    def read_energy_uj(self) -> Dict[str, int]:
+        """Read all powercap energy counters in one ADB call."""
+        paths = list(self.POWERCAP_NODES.values())
+        raw = self.shell("cat " + " ".join(paths), timeout=3)
+        lines = [l.strip() for l in raw.splitlines() if l.strip()]
+        names = list(self.POWERCAP_NODES.keys())
+        result: Dict[str, int] = {}
+        for i, name in enumerate(names):
+            try:
+                result[name] = int(lines[i]) if i < len(lines) else 0
+            except (ValueError, IndexError):
+                result[name] = 0
+        return result
+
+    def read_power_mw(self, dt: float = 1.0) -> Dict[str, float]:
+        """Read power in mW via powercap energy counter differential."""
+        e1 = self.read_energy_uj()
+        _time.sleep(dt)
+        e2 = self.read_energy_uj()
+        result: Dict[str, float] = {}
+        for key in e1:
+            delta = e2[key] - e1[key]
+            if delta < 0:
+                delta += 1 << 64
+            result[f"{key}_mw"] = delta / (dt * 1000.0)
+        result["total_mw"] = sum(result.values())
+        return result
 

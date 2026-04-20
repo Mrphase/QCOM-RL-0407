@@ -1,0 +1,101 @@
+[
+  {
+    "iteration": 0,
+    "action_id": 72,
+    "dcvs_params": {
+      "first_step_down": 10,
+      "penalty_down": 90,
+      "penalty_up": 85,
+      "strict_frame": 0
+    },
+    "mean_fps": 62.23780429944245,
+    "mean_gpu_freq_mhz": 239.96630727762803,
+    "mean_gpu_power_mw": 26.456994609164422,
+    "mean_reward": 22.470170112613825,
+    "n_frames": 742,
+    "bin_file": "data\\raw\\iter000_a072-20260417-200911-RL.bin",
+    "csv_file": "data\\raw\\iter000_a072-20260417-200911-RL.csv",
+    "next_action_id": 0,
+    "status": "ok"
+  },
+  {
+    "iteration": 1,
+    "action_id": 0,
+    "dcvs_params": {
+      "first_step_down": 3,
+      "penalty_down": 85,
+      "penalty_up": 85,
+      "strict_frame": 0
+    },
+    "mean_fps": 58.264746572405784,
+    "mean_gpu_freq_mhz": 255.8289124668435,
+    "mean_gpu_power_mw": 0.0,
+    "mean_reward": -4.494655018098692,
+    "n_frames": 754,
+    "bin_file": "data\\raw\\iter001_a000-20260417-200931-RL.bin",
+    "csv_file": "data\\raw\\iter001_a000-20260417-200931-RL.csv",
+    "next_action_id": 1,
+    "status": "ok"
+  },
+  {
+    "iteration": 2,
+    "action_id": 1,
+    "dcvs_params": {
+      "first_step_down": 3,
+      "penalty_down": 85,
+      "penalty_up": 85,
+      "strict_frame": 1
+    },
+    "mean_fps": 59.57809693781091,
+    "mean_gpu_freq_mhz": 234.01844532279316,
+    "mean_gpu_power_mw": 0.0,
+    "mean_reward": 7.130892801825574,
+    "n_frames": 759,
+    "bin_file": "data\\raw\\iter002_a001-20260417-200952-RL.bin",
+    "csv_file": "data\\raw\\iter002_a001-20260417-200952-RL.csv",
+    "next_action_id": 1,
+    "status": "ok"
+  },
+  {
+    "iteration": 3,
+    "action_id": 1,
+    "status": "skip",
+    "error": "no bin pulled"
+  },
+  {
+    "iteration": 4,
+    "action_id": 1,
+    "status": "skip",
+    "error": "no bin pulled"
+  },
+  {
+    "iteration": 5,
+    "action_id": 1,
+    "status": "skip",
+    "error": "no bin pulled"
+  },
+  {
+    "iteration": 6,
+    "action_id": 1,
+    "status": "skip",
+    "error": "no bin pulled"
+  },
+  {
+    "iteration": 7,
+    "action_id": 1,
+    "status": "skip",
+    "error": "no bin pulled"
+  },
+  {
+    "iteration": 8,
+    "action_id": 1,
+    "status": "skip",
+    "error": "no bin pulled"
+  },
+  {
+    "iteration": 9,
+    "action_id": 1,
+    "status": "skip",
+    "error": "no bin pulled"
+  }
+]

@@ -28,6 +28,7 @@ STATE_COLUMNS: List[str] = [
     "cpu5_usage_pct",
     "cpu6_usage_pct",
     "cpu7_usage_pct",
+    "gpu_jank_rate",
 ]
 
 # Realistic ranges for min-max normalization (from observed data).
@@ -50,6 +51,7 @@ FEATURE_RANGES: Dict[str, Tuple[float, float]] = {
     "cpu5_usage_pct":       (0.0, 100.0),
     "cpu6_usage_pct":       (0.0, 100.0),
     "cpu7_usage_pct":       (0.0, 100.0),
+    "gpu_jank_rate":        (0.0, 1.0),
 }
 
 # Known GPU frequency steps on Adreno 740+ (Hz)

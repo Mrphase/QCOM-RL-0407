@@ -4,25 +4,28 @@ import numpy as np
 import pytest
 
 from dvfs_rl.env.dvfs_env import DVFSEnv
+from dvfs_rl.utils.state_space import STATE_COLUMNS
+
+OBS_DIM = len(STATE_COLUMNS)
 
 
 class TestDVFSEnv:
     def test_dummy_backend_init(self):
         env = DVFSEnv(backend="dummy", seed=42)
         assert env.n_actions == 192
-        assert env.obs_dim == 18
+        assert env.obs_dim == OBS_DIM
 
     def test_reset_returns_tuple(self):
         env = DVFSEnv(backend="dummy", seed=42)
         obs, info = env.reset()
-        assert obs.shape == (18,)
+        assert obs.shape == (OBS_DIM,)
         assert isinstance(info, dict)
 
     def test_step_returns_5tuple(self):
         env = DVFSEnv(backend="dummy", seed=42)
         env.reset()
         obs, reward, terminated, truncated, info = env.step(0)
-        assert obs.shape == (18,)
+        assert obs.shape == (OBS_DIM,)
         assert isinstance(reward, float)
         assert isinstance(terminated, bool)
         assert isinstance(truncated, bool)
@@ -33,7 +36,7 @@ class TestDVFSEnv:
 
     def test_observation_space_shape(self):
         env = DVFSEnv(backend="dummy", seed=42)
-        assert env.observation_space.shape == (18,)
+        assert env.observation_space.shape == (OBS_DIM,)
 
     def test_episode_completes(self):
         env = DVFSEnv(backend="dummy", episode_duration_s=1.0, seed=42)
@@ -73,12 +76,12 @@ class TestDVFSEnvDeviceBackend:
         env = self._make_env()
         assert env._backend_name == "device"
         assert env.n_actions == 192
-        assert env.obs_dim == 18
+        assert env.obs_dim == OBS_DIM
 
     def test_device_backend_reset(self):
         env = self._make_env()
         obs, info = env.reset()
-        assert obs.shape == (18,)
+        assert obs.shape == (OBS_DIM,)
         assert isinstance(info, dict)
         self.mock_adb.get_gpu_freq_mhz.assert_called()
 
@@ -86,7 +89,7 @@ class TestDVFSEnvDeviceBackend:
         env = self._make_env()
         env.reset()
         obs, reward, terminated, truncated, info = env.step(0)
-        assert obs.shape == (18,)
+        assert obs.shape == (OBS_DIM,)
         assert isinstance(reward, float)
         assert isinstance(terminated, bool)
         assert truncated is False

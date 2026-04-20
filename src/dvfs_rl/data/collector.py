@@ -103,11 +103,32 @@ class RoundRecord:
 class DeviceCollector:
     """Manages on-device data collection via node_dataset_sample."""
 
-    def __init__(self, adb: ADB, out_dir: Path, device_bin_dir: str = "/data/local/tmp"):
+    def __init__(
+        self,
+        adb: ADB,
+        out_dir: Path,
+        device_bin_dir: str = "/data/local/tmp",
+        python_exe: Optional[str] = None,
+        rl_parse_script: Optional[Path] = None,
+    ):
         self.adb = adb
         self.out_dir = out_dir
         self.device_bin_dir = device_bin_dir
+        self.python_exe = python_exe or sys.executable
+        self.rl_parse_script = rl_parse_script
         self.out_dir.mkdir(parents=True, exist_ok=True)
+
+    def _kill_collector(self) -> None:
+        """Reliably kill all node_dataset_sample processes."""
+        self.adb.shell("kill -9 $(pidof node_dataset_sample) 2>/dev/null")
+        time.sleep(0.5)
+        # Verify killed
+        pids = self.adb.shell("pidof node_dataset_sample")
+        if pids.strip():
+            # Retry with broader kill
+            for pid in pids.strip().split():
+                self.adb.shell(f"kill -9 {pid}")
+            time.sleep(0.5)
 
     def setup_device(self) -> None:
         logger.info("Preparing device...")
@@ -117,13 +138,11 @@ class DeviceCollector:
         self.adb.shell("setenforce 0")
         self.adb.shell("setprop debug.gui.fencemonitor_socket 1")
         self.adb.shell("setprop debug.gui.fencemonitor_log 1")
-        self.adb.shell("pkill -9 node_dataset_sample")
-        time.sleep(1)
+        self._kill_collector()
         logger.info("Device ready")
 
     def start_collection(self, prefix: str = "node_dataset") -> None:
-        self.adb.shell("pkill -9 node_dataset_sample")
-        time.sleep(0.5)
+        self._kill_collector()
         self.adb.shell(f"rm -f {self.device_bin_dir}/*-RL.bin")
         cmd = (
             f"sh -c '"
@@ -145,8 +164,7 @@ class DeviceCollector:
         status = self.adb.shell(
             f"grep STATUS {self.device_bin_dir}/dvfs_controller.log | tail -1"
         )
-        self.adb.shell("pkill -9 node_dataset_sample")
-        time.sleep(1)
+        self._kill_collector()
         logger.info("node_dataset_sample stopped")
         return status.strip()
 
@@ -167,10 +185,13 @@ class DeviceCollector:
         logger.warning("Bin file missing or empty after pull")
         return None
 
-    def parse_bin(self, bin_path: Path, rl_parse_script: Path, warmup_s: int = 5) -> Tuple[Path, Dict]:
+    def parse_bin(self, bin_path: Path, rl_parse_script: Optional[Path] = None, warmup_s: int = 5) -> Tuple[Path, Dict]:
+        script = rl_parse_script or self.rl_parse_script
+        if script is None:
+            return bin_path, {"valid": False, "error": "no rl_parse_script configured"}
         csv_path = Path(str(bin_path).replace("-RL.bin", "-RL.csv"))
         cmd = [
-            sys.executable, str(rl_parse_script),
+            self.python_exe, str(script),
             str(bin_path), "--csv", str(csv_path),
             "--warmup-discard", str(warmup_s),
         ]
@@ -180,6 +201,34 @@ class DeviceCollector:
         if not csv_path.exists():
             return csv_path, {"valid": False, "error": "csv not created"}
         return csv_path, validate_csv(csv_path)
+
+    def collect_episode_segment(
+        self,
+        prefix: str = "node_dataset",
+        duration_s: float = 15.0,
+        local_stem: str = "segment",
+        warmup_s: int = 5,
+    ) -> Tuple[Optional[Path], Optional[Path], Dict]:
+        """Start collection, wait, stop, pull bin, parse to csv.
+
+        Returns (bin_path, csv_path, validation_dict).
+        """
+        try:
+            self.start_collection(prefix)
+        except RuntimeError as exc:
+            logger.error("Failed to start collection: %s", exc)
+            return None, None, {"valid": False, "error": str(exc)}
+
+        time.sleep(duration_s)
+        self.stop_collection()
+        time.sleep(2)  # allow bin file to flush to storage
+
+        bin_path = self.pull_bin(prefix, local_stem)
+        if bin_path is None:
+            return None, None, {"valid": False, "error": "no bin pulled"}
+
+        csv_path, validation = self.parse_bin(bin_path, warmup_s=warmup_s)
+        return bin_path, csv_path, validation
 
 
 class QGTFCollector:

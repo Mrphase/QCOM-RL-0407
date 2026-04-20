@@ -1,0 +1,27 @@
+[
+  {
+    "iteration": 0,
+    "action_id": 72,
+    "dcvs_params": {
+      "first_step_down": 10,
+      "penalty_down": 90,
+      "penalty_up": 85,
+      "strict_frame": 0
+    },
+    "mean_fps": 61.13777193900413,
+    "mean_gpu_freq_mhz": 267.97402597402595,
+    "mean_gpu_power_mw": 0.0,
+    "mean_reward": -491.2172910096297,
+    "n_frames": 770,
+    "bin_file": "data\\raw\\iter000_a072-20260417-200347-RL.bin",
+    "csv_file": "data\\raw\\iter000_a072-20260417-200347-RL.csv",
+    "next_action_id": 0,
+    "status": "ok"
+  },
+  {
+    "iteration": 1,
+    "action_id": 0,
+    "status": "skip",
+    "error": "?"
+  }
+]

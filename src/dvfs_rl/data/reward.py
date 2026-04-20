@@ -3,9 +3,24 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Optional
+from typing import Dict, List, Optional
 
 import yaml
+
+
+# ── Jank penalty helper ──────────────────────────────────────────
+
+def compute_jank_penalty(jank_type: int, weights: Dict[int, float]) -> float:
+    """Compute weighted penalty for a bitmask jank_type.
+
+    For combined flags, takes the max penalty (worst single cause).
+    Returns a value in [0.0, 1.0].
+    """
+    penalty = 0.0
+    for bit, weight in weights.items():
+        if bit > 0 and (jank_type & bit):
+            penalty = max(penalty, weight)
+    return penalty
 
 
 class RewardCalculator:
@@ -37,6 +52,15 @@ class RewardCalculator:
         power_cfg = cfg["power"]
         self.power_baseline: float = power_cfg["baseline_mw"]
         self.power_divisor: float = power_cfg["scale_divisor"]
+
+        # Jank config (optional for backward compatibility)
+        jank_cfg = cfg.get("jank", {})
+        self.jank_scale: float = jank_cfg.get("scale", 0.0)
+        raw_weights = jank_cfg.get("weights", {})
+        # Convert hex-string keys (from yaml) to int
+        self.jank_weights: Dict[int, float] = {}
+        for k, v in raw_weights.items():
+            self.jank_weights[int(k, 16) if isinstance(k, str) else int(k)] = float(v)
 
     def __call__(
         self,
@@ -81,10 +105,18 @@ class RewardCalculator:
         return reward
 
     def compute_from_row(self, row: dict) -> float:
-        """Compute reward from a CSV row dict."""
+        """Compute reward from a CSV row dict, including jank penalty."""
         dur_ms = float(row.get("actual_dur_ms", 0) or 0)
         fps = (1000.0 / dur_ms) if dur_ms > 0 else 0.0
         gpu_freq_hz = float(row.get("gpu_freq_hz", 0) or 0)
         gpu_freq_mhz = gpu_freq_hz / 1_000_000.0
         power_mw = float(row.get("gpu_power_mw", 0) or 0)
-        return self.compute(fps, gpu_freq_mhz, power_mw)
+        reward = self.compute(fps, gpu_freq_mhz, power_mw)
+
+        # Jank penalty
+        if self.jank_scale > 0 and self.jank_weights:
+            jt = int(float(row.get("jank_type", 0) or 0))
+            penalty = compute_jank_penalty(jt, self.jank_weights)
+            reward -= self.jank_scale * penalty
+
+        return reward

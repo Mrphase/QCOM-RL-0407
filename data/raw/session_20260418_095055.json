@@ -1,0 +1,287 @@
+[
+  {
+    "iteration": 0,
+    "action_id": 72,
+    "dcvs_params": {
+      "first_step_down": 10,
+      "penalty_down": 90,
+      "penalty_up": 85,
+      "strict_frame": 0
+    },
+    "mean_fps": 30.08322176163183,
+    "mean_gpu_freq_mhz": 160.0,
+    "mean_gpu_power_mw": 41.91157595867072,
+    "mean_reward": -246.008896463304,
+    "n_frames": 305,
+    "bin_file": "data\\raw\\iter000_a072-20260418-174537-RL.bin",
+    "csv_file": "data\\raw\\iter000_a072-20260418-174537-RL.csv",
+    "next_action_id": 0,
+    "status": "ok"
+  },
+  {
+    "iteration": 1,
+    "action_id": 0,
+    "dcvs_params": {
+      "first_step_down": 3,
+      "penalty_down": 85,
+      "penalty_up": 85,
+      "strict_frame": 0
+    },
+    "mean_fps": 30.080902383570685,
+    "mean_gpu_freq_mhz": 160.0,
+    "mean_gpu_power_mw": 43.18733957882124,
+    "mean_reward": -246.02559718803147,
+    "n_frames": 308,
+    "bin_file": "data\\raw\\iter001_a000-20260418-174559-RL.bin",
+    "csv_file": "data\\raw\\iter001_a000-20260418-174559-RL.csv",
+    "next_action_id": 1,
+    "status": "ok"
+  },
+  {
+    "iteration": 2,
+    "action_id": 1,
+    "dcvs_params": {
+      "first_step_down": 3,
+      "penalty_down": 85,
+      "penalty_up": 85,
+      "strict_frame": 1
+    },
+    "mean_fps": 30.052366842691804,
+    "mean_gpu_freq_mhz": 160.0,
+    "mean_gpu_power_mw": 60.438617771712934,
+    "mean_reward": -246.34685930598522,
+    "n_frames": 310,
+    "bin_file": "data\\raw\\iter002_a001-20260418-174621-RL.bin",
+    "csv_file": "data\\raw\\iter002_a001-20260418-174621-RL.csv",
+    "next_action_id": 2,
+    "status": "ok"
+  },
+  {
+    "iteration": 3,
+    "action_id": 2,
+    "dcvs_params": {
+      "first_step_down": 3,
+      "penalty_down": 85,
+      "penalty_up": 90,
+      "strict_frame": 0
+    },
+    "mean_fps": 30.09015691815979,
+    "mean_gpu_freq_mhz": 160.0,
+    "mean_gpu_power_mw": 42.60169319923952,
+    "mean_reward": -245.92246421275584,
+    "n_frames": 311,
+    "bin_file": "data\\raw\\iter003_a002-20260418-174644-RL.bin",
+    "csv_file": "data\\raw\\iter003_a002-20260418-174644-RL.csv",
+    "next_action_id": 3,
+    "status": "ok"
+  },
+  {
+    "iteration": 4,
+    "action_id": 3,
+    "dcvs_params": {
+      "first_step_down": 3,
+      "penalty_down": 85,
+      "penalty_up": 90,
+      "strict_frame": 1
+    },
+    "mean_fps": 30.050817021170758,
+    "mean_gpu_freq_mhz": 160.0,
+    "mean_gpu_power_mw": 39.48883979319967,
+    "mean_reward": -247.28558858817485,
+    "n_frames": 309,
+    "bin_file": "data\\raw\\iter004_a003-20260418-174706-RL.bin",
+    "csv_file": "data\\raw\\iter004_a003-20260418-174706-RL.csv",
+    "next_action_id": 4,
+    "status": "ok"
+  },
+  {
+    "iteration": 5,
+    "action_id": 4,
+    "dcvs_params": {
+      "first_step_down": 3,
+      "penalty_down": 85,
+      "penalty_up": 95,
+      "strict_frame": 0
+    },
+    "mean_fps": 30.087415632669263,
+    "mean_gpu_freq_mhz": 160.0,
+    "mean_gpu_power_mw": 41.137515975781184,
+    "mean_reward": -245.95555160716464,
+    "n_frames": 308,
+    "bin_file": "data\\raw\\iter005_a004-20260418-174727-RL.bin",
+    "csv_file": "data\\raw\\iter005_a004-20260418-174727-RL.csv",
+    "next_action_id": 5,
+    "status": "ok"
+  },
+  {
+    "iteration": 6,
+    "action_id": 5,
+    "dcvs_params": {
+      "first_step_down": 3,
+      "penalty_down": 85,
+      "penalty_up": 95,
+      "strict_frame": 1
+    },
+    "mean_fps": 30.055369985410284,
+    "mean_gpu_freq_mhz": 160.0,
+    "mean_gpu_power_mw": 40.605553448725125,
+    "mean_reward": -246.26422463998233,
+    "n_frames": 311,
+    "bin_file": "data\\raw\\iter006_a005-20260418-174750-RL.bin",
+    "csv_file": "data\\raw\\iter006_a005-20260418-174750-RL.csv",
+    "next_action_id": 6,
+    "status": "ok"
+  },
+  {
+    "iteration": 7,
+    "action_id": 6,
+    "dcvs_params": {
+      "first_step_down": 3,
+      "penalty_down": 85,
+      "penalty_up": 98,
+      "strict_frame": 0
+    },
+    "mean_fps": 30.154331993268617,
+    "mean_gpu_freq_mhz": 160.0,
+    "mean_gpu_power_mw": 40.79670674109825,
+    "mean_reward": -246.27136591472967,
+    "n_frames": 315,
+    "bin_file": "data\\raw\\iter007_a006-20260418-174814-RL.bin",
+    "csv_file": "data\\raw\\iter007_a006-20260418-174814-RL.csv",
+    "next_action_id": 7,
+    "status": "ok"
+  },
+  {
+    "iteration": 8,
+    "action_id": 7,
+    "dcvs_params": {
+      "first_step_down": 3,
+      "penalty_down": 85,
+      "penalty_up": 98,
+      "strict_frame": 1
+    },
+    "mean_fps": 30.0541554296518,
+    "mean_gpu_freq_mhz": 160.0,
+    "mean_gpu_power_mw": 39.129768437611254,
+    "mean_reward": -246.2634088325267,
+    "n_frames": 314,
+    "bin_file": "data\\raw\\iter008_a007-20260418-174837-RL.bin",
+    "csv_file": "data\\raw\\iter008_a007-20260418-174837-RL.csv",
+    "next_action_id": 8,
+    "status": "ok"
+  },
+  {
+    "iteration": 9,
+    "action_id": 8,
+    "dcvs_params": {
+      "first_step_down": 3,
+      "penalty_down": 90,
+      "penalty_up": 85,
+      "strict_frame": 0
+    },
+    "mean_fps": 30.059339143122116,
+    "mean_gpu_freq_mhz": 160.0,
+    "mean_gpu_power_mw": 44.70612580830824,
+    "mean_reward": -246.2443264528815,
+    "n_frames": 308,
+    "bin_file": "data\\raw\\iter009_a008-20260418-174900-RL.bin",
+    "csv_file": "data\\raw\\iter009_a008-20260418-174900-RL.csv",
+    "next_action_id": 9,
+    "status": "ok"
+  },
+  {
+    "iteration": 10,
+    "action_id": 9,
+    "dcvs_params": {
+      "first_step_down": 3,
+      "penalty_down": 90,
+      "penalty_up": 85,
+      "strict_frame": 1
+    },
+    "mean_fps": 30.08198408575131,
+    "mean_gpu_freq_mhz": 160.0,
+    "mean_gpu_power_mw": 48.324027318204145,
+    "mean_reward": -246.02765700577433,
+    "n_frames": 308,
+    "bin_file": "data\\raw\\iter010_a009-20260418-174921-RL.bin",
+    "csv_file": "data\\raw\\iter010_a009-20260418-174921-RL.csv",
+    "next_action_id": 10,
+    "status": "ok"
+  },
+  {
+    "iteration": 11,
+    "action_id": 10,
+    "dcvs_params": {
+      "first_step_down": 3,
+      "penalty_down": 90,
+      "penalty_up": 90,
+      "strict_frame": 0
+    },
+    "mean_fps": 30.08094849251681,
+    "mean_gpu_freq_mhz": 160.0,
+    "mean_gpu_power_mw": 39.51852435674441,
+    "mean_reward": -246.01596555755873,
+    "n_frames": 308,
+    "bin_file": "data\\raw\\iter011_a010-20260418-174943-RL.bin",
+    "csv_file": "data\\raw\\iter011_a010-20260418-174943-RL.csv",
+    "next_action_id": 11,
+    "status": "ok"
+  },
+  {
+    "iteration": 12,
+    "action_id": 11,
+    "dcvs_params": {
+      "first_step_down": 3,
+      "penalty_down": 90,
+      "penalty_up": 90,
+      "strict_frame": 1
+    },
+    "mean_fps": 30.017430473807355,
+    "mean_gpu_freq_mhz": 160.0,
+    "mean_gpu_power_mw": 47.756944027916084,
+    "mean_reward": -247.63796338081877,
+    "n_frames": 309,
+    "bin_file": "data\\raw\\iter012_a011-20260418-175006-RL.bin",
+    "csv_file": "data\\raw\\iter012_a011-20260418-175006-RL.csv",
+    "next_action_id": 12,
+    "status": "ok"
+  },
+  {
+    "iteration": 13,
+    "action_id": 12,
+    "dcvs_params": {
+      "first_step_down": 3,
+      "penalty_down": 90,
+      "penalty_up": 95,
+      "strict_frame": 0
+    },
+    "mean_fps": 30.08731521880737,
+    "mean_gpu_freq_mhz": 160.0,
+    "mean_gpu_power_mw": 41.53943411790667,
+    "mean_reward": -245.9358492613102,
+    "n_frames": 315,
+    "bin_file": "data\\raw\\iter013_a012-20260418-175030-RL.bin",
+    "csv_file": "data\\raw\\iter013_a012-20260418-175030-RL.csv",
+    "next_action_id": 13,
+    "status": "ok"
+  },
+  {
+    "iteration": 14,
+    "action_id": 13,
+    "dcvs_params": {
+      "first_step_down": 3,
+      "penalty_down": 90,
+      "penalty_up": 95,
+      "strict_frame": 1
+    },
+    "mean_fps": 30.084421206089974,
+    "mean_gpu_freq_mhz": 160.0,
+    "mean_gpu_power_mw": 40.308174547950564,
+    "mean_reward": -245.96161936613962,
+    "n_frames": 315,
+    "bin_file": "data\\raw\\iter014_a013-20260418-175053-RL.bin",
+    "csv_file": "data\\raw\\iter014_a013-20260418-175053-RL.csv",
+    "next_action_id": 14,
+    "status": "ok"
+  }
+]

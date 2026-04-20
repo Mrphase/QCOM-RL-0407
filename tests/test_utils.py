@@ -50,22 +50,21 @@ class TestStateSpace:
     def test_dim(self):
         ss = StateSpace()
         assert ss.dim == len(STATE_COLUMNS)
-        assert ss.dim == 18
 
     def test_extract(self):
         ss = StateSpace()
         row = {col: "1.0" for col in STATE_COLUMNS}
         obs = ss.extract(row)
-        assert obs.shape == (18,)
+        assert obs.shape == (ss.dim,)
         assert obs.dtype == np.float32
 
     def test_normalize_minmax(self):
         ss = StateSpace()
         obs = np.array([525_000_000, 50, 1_200_000, 1_800_000,
                         33.3, 0, 2500, 1500, 12, 5,
-                        20, 30, 40, 50, 60, 70, 80, 90], dtype=np.float32)
+                        20, 30, 40, 50, 60, 70, 80, 90, 0.05], dtype=np.float32)
         normed = ss.normalize_minmax(obs)
-        assert normed.shape == (18,)
+        assert normed.shape == (ss.dim,)
         assert normed.min() >= 0.0
         assert normed.max() <= 1.0
 
